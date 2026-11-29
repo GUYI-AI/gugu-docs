@@ -7,20 +7,7 @@ A published version cannot be changed. Any change, even a new screenshot, needs 
 
 ## Ship a new version
 
-<Steps>
-  <Step title="Bump the version and write notes">
-    Raise `version` in the manifest and add a matching `## x.y.z` section to `CHANGELOG.md`. When you start using a newer API, raise `apiVersion` and `engines.gugu` too.
-  </Step>
-  <Step title="Merge into the default branch">
-    Merge the change into the source repository's default branch. For a first-party App, merge the `sources/` source PR first.
-  </Step>
-  <Step title="Append the registration">
-    In the index repository, run `node scripts/add-version.mjs <owner/repo> <merged 40-character commit> <directory>`. The new version is appended to the same `apps/<id>.json`; older rows stay as they are.
-  </Step>
-  <Step title="Open a PR">
-    Run `node scripts/verify.mjs --base origin/main`, then open a PR and pass the checks and review in the [submission flow](/en/apps/publishing).
-  </Step>
-</Steps>
+Increment the manifest’s `version`, update `store/whats-new.md`, and test the upgrade with existing data. Submit the new source commit using the [market submission guide](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app).
 
 The market hands each client the newest version it can install, so older clients get an older version that still runs. Do not change the version declarations only to silence a message; the implementation has to match.
 

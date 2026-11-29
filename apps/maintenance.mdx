@@ -7,20 +7,7 @@ description: "发新版本，处理权限增加，撤回有问题的一版，停
 
 ## 发一个新版本
 
-<Steps>
-  <Step title="改版本号和更新说明">
-    提高 manifest 的 `version`，在 `CHANGELOG.md` 加上对应的 `## x.y.z` 小节。用到新接口时同时提高 `apiVersion` 和 `engines.gugu`。
-  </Step>
-  <Step title="合并进默认分支">
-    把改动合并进源码仓库的默认分支。官方 App 先合并 `sources/` 的源码 PR。
-  </Step>
-  <Step title="追加登记">
-    在索引仓运行 `node scripts/add-version.mjs <owner/repo> <合并后的40位提交> <目录>`。新版本追加到同一份 `apps/<id>.json`，旧版本行保持原样。
-  </Step>
-  <Step title="提 PR">
-    运行 `node scripts/verify.mjs --base origin/main` 后提 PR，按[提交流程](/apps/publishing)通过检查和审阅。
-  </Step>
-</Steps>
+提高 manifest 的 `version`，更新 `store/whats-new.md`，用旧版数据测试升级，再按[市场投稿指南](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app)登记新的源码提交。
 
 市场为每台客户端挑它能装的最新一版。旧客户端会拿到旧一点但能运行的版本。不要只为了消除提示而改版本声明，实现也要跟上。
 

@@ -51,7 +51,7 @@ A page that is hidden or moved usually keeps running; switching tabs does not re
 | Invalid manifest | **Install failed**, with the field and the reason | Fix the manifest; field rules are in the [Manifest reference](/en/apps/manifest) |
 | `apiVersion` too high | A message that gugu needs updating, with the highest version this client supports | Update the client, or lower it to what your APIs need |
 | `apiVersion` below 3 | A message that this is an older interface to rewrite for the current one | Rewrite for the current API |
-| `platforms` missing or wrong | **Install failed**, naming the `platforms` problem | Declare `["desktop"]`, `["phone"]` or both, with `apiVersion` 12 or higher |
+| `platforms` missing or wrong | **Install failed**, naming the `platforms` problem | Declare `["desktop"]`, `["phone"]` or both, using a supported API version |
 | Permission sheet declined or closed | The App is not installed | Explain why the permission is needed and try again |
 | A page call fails | Whatever the App shows; `reportError` also records it in the App's error log | Handle every failure and say why |
 | A tools program fails | The Agent sees the error in its tool result; the person sees it on the App's page | Installed does not mean running; check the command and dependencies |
