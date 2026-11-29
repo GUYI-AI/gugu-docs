@@ -12,8 +12,8 @@ description: "manifest.json 的字段、上限、权限和各字段需要的 API
 | `id` | 是 | 匹配 `^[a-z0-9][a-z0-9-]{1,63}$`：2 到 64 个小写字母、数字或连字符，首位是字母或数字，不能有点 |
 | `name` | 是 | 1 到 64 字符 |
 | `version` | 是 | `x.y.z` 三段纯数字；发布过的版本号不能复用 |
-| `apiVersion` | 是 | 整数，范围 3 到 22；高于客户端支持的版本会提示需要更新咕咕，低于 3 会提示改写为当前接口 |
-| `platforms` | 安装和上架时必填 | `["desktop"]`、`["phone"]` 或两者；不能为空或重复；需要 `apiVersion` 至少 12 |
+| `apiVersion` | 是 | 填写目标客户端和市场钉住的客户端都支持的整数。见[市场投稿指南](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app)。 |
+| `platforms` | 安装和上架时必填 | `["desktop"]`、`["phone"]` 或两者；不能为空或重复 |
 | `engines.gugu` | 上架时必填 | 只接受 `>=x.y.z` 或 `^x.y.z`，表示最低咕咕版本 |
 | `description` | 否 | 1 到 280 字符；第一句会出现在 Agent 读到的 App 列表里 |
 | `subtitle` | 否 | 1 到 30 字符，市场上名字下面那一行；需要 API 8 |
@@ -27,7 +27,7 @@ description: "manifest.json 的字段、上限、权限和各字段需要的 API
 
 市场有三个分区：`research`（研究）、`productivity`（效率）、`developer`（开发）。其他分类标识归入「其他」。
 
-市场检查会把 `- 名字 (id): description 第一句` 拼成一行，这一行最多 120 字符，超过会被拒绝。第一句写给 Agent，说明这个 App 做什么；给人看的详细说明放 README。
+市场详情页的介绍和截图来自 App 的 `store/` 目录。见[市场投稿指南](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app)。
 
 ### 平台
 

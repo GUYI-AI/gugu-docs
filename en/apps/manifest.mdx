@@ -12,8 +12,8 @@ description: "manifest.json fields, limits, permissions, and the API version eac
 | `id` | Yes | Matches `^[a-z0-9][a-z0-9-]{1,63}$`: 2 to 64 lowercase letters, digits or hyphens, starting with a letter or digit, no dots |
 | `name` | Yes | 1 to 64 characters |
 | `version` | Yes | `x.y.z`, digits only; a published version number is never reused |
-| `apiVersion` | Yes | Integer from 3 to 22. Above what the client supports, it says gugu needs updating; below 3, it says to rewrite for the current API |
-| `platforms` | To install and publish | `["desktop"]`, `["phone"]` or both; not empty, no duplicates; needs `apiVersion` 12 or higher |
+| `apiVersion` | Required | An integer supported by the target client and the market’s pinned client. See the [market submission guide](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app). |
+| `platforms` | To install and publish | `["desktop"]`, `["phone"]` or both; not empty, no duplicates |
 | `engines.gugu` | To publish | Only `>=x.y.z` or `^x.y.z`: the oldest gugu version |
 | `description` | No | 1 to 280 characters; its first sentence appears in the App list Agents read |
 | `subtitle` | No | 1 to 30 characters, the line under the name in the market; needs API 8 |
@@ -27,7 +27,7 @@ description: "manifest.json fields, limits, permissions, and the API version eac
 
 The market has three sections: `research` (Research), `productivity` (Productivity) and `developer` (Developer). Other slugs go under **Other**.
 
-The market check joins `- name (id): first sentence of description` into one line. That line may be at most 120 characters, or the version is refused. Write the first sentence for Agents, saying what the App does. Put the full description for people in the README.
+The market page description and screenshots come from the App’s `store/` directory. See the [market submission guide](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app).
 
 ### Platforms
 
