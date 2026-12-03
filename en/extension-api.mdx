@@ -35,7 +35,7 @@ Any call can fail because a permission was revoked, the device went offline or a
 | Field | When present |
 | --- | --- |
 | `chat` | A group or private chat side panel: `id`, `name`, `kind`, `groupId`, `members` |
-| `session` | A task page: `id`, `agentId`, `projectId`; `root` with file permissions; `deviceId`, `deviceLabel` when on another computer |
+| `session` | A task page: `id`, `agentId`, and `chatId` when in a group; `root` with file permissions; `deviceId`, `deviceLabel` when on another computer |
 | `file` | A page opened for a file; pass it to `files.open` |
 | `operator` | Whether a person (`{ kind: 'person' }`) or an Agent works the page |
 | `capabilities` | Permissions in effect now, after any revocation |
@@ -52,7 +52,7 @@ Any call can fail because a permission was revoked, the device went offline or a
 | `modal.open` / `modal.close` | Opens your own bundle HTML in gugu's dialog and returns its result; null when cancelled | API 11 |
 | `sendToBackground` / `onBackgroundMessage` | Page to background page and back | Free |
 | `broadcastToViews` / `onViewMessage` | Background page broadcasts to pages | Free |
-| `linkTo` | Generates a link to a chat, file, task, project or App | API 13 |
+| `linkTo` | Generates a link to a chat, file, task or App | API 13 |
 | `openLink` | Opens such a link; in a page it needs a click or key | API 13 |
 | `onLink` | Receives a link to your App | Free |
 | `showMessage` / `showSession` | Jumps to a message or task after a click | Click or key |
@@ -100,7 +100,7 @@ Open every file with `gugu.files`. Do not keep a second copy of a group's data.
 | `files.mkdir` / `move` | Folders and moves in a group folder | `files:write` |
 | `files.upload` / `download` | Upload and download; opening a picker needs a click | `upload` needs `files:write`; several downloads at once need API 20 |
 | `files.openWith` | Opens with the App the person chose or that claims the file | Click or key |
-| `files.replace` / `versions` / `readVersion` | New versions and history of binary files | By file access |
+| `files.replace` | Replaces a binary file's whole content. Pass `{ expectedUpdatedAt: entry.updatedAt }`; if someone changed it in between you get `content-changed`. A read-only file gives `read-only`; change a copy from `files.copy` instead. A file has one content and no version history | By file access |
 | `files.onChanged` | Changes to a file list | `files:read` |
 | `files.keep` | Keep a chat file's cloud copy for a while or for good | `files:write`, API 19; several files need API 20 |
 | `files.viewPreferences` | Whether the chat folder shows App data files | `files:read`, API 18 |

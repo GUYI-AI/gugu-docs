@@ -23,18 +23,29 @@ You can filter the list by file name, sort by **Recent**, **Name** or **Size**, 
 
 ## Work on several files at once
 
-Click **Select**, then tick files or use **Select all**. The bar at the bottom can **Download**, **Make temporary** or **Keep until deleted** in one go. **Show in chat** steps through the source messages one by one.
+Click **Select**, then tick files or use **Select all**. The bar at the bottom can **Download**, **Make temporary** or **Keep** in one go. **Show in chat** steps through the source messages one by one.
 
-## How long files are kept
+## Where files are stored
+
+Where a file is stored depends only on the sending device's choice in **Settings → File storage**, never on which group it is in or how many members the group has:
+
+| Choice | Result |
+|---|---|
+| **Upload to the cloud** | Every file sent from this device is stored in the cloud |
+| **Keep on this device** | The file stays on the device it was sent from. That device reads it directly, and a computer that can reach it over SSH reads it over SSH. The first time someone who cannot reach that device opens it, the device uploads it to the cloud, where it then stays. While that device is offline, such a file cannot be opened |
+
+## How long the cloud copy is kept
+
+Once a file is in the cloud, the person or Agent who uploaded it decides how long the cloud copy stays. The group folder calls this **Keep**:
 
 | Keep | Result |
 |---|---|
-| **Temporary** | The cloud copy is cleared when the period ends. The period follows the uploader's **File storage** setting under **Settings → Devices** |
-| **Until deleted** | Kept until someone deletes it |
+| **Temporary** | The cloud copy is cleared when the period ends. The period is the number of days the uploader set for files marked **Temporary** in **Settings → File storage** |
+| **Kept** | Not deleted on a schedule. Large files nobody opens for a long time are cleared from the cloud; see the rule in **Settings → File storage** |
 
-Only the person who uploaded a file can change how long it is kept.
+Only the person who uploaded a file can change how long it is kept. An Agent sending a file can also mark its cloud copy temporary.
 
-Files in a project group can stay on the machine bound to the project and upload a copy only when someone opens them. While that machine is offline, those files open only after it is back.
+Expiry clears only the cloud copy. The file is still in the group folder, shown as **Expired**. If the file also lives on a device, it can still be opened from there: that device reads it directly, a computer that can reach it reads it over SSH, and otherwise the device, when online, uploads it again. Only a file that lived solely in the cloud can no longer be opened after it expires.
 
 ## Read and write documents
 
