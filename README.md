@@ -2,7 +2,7 @@
 
 [线上文档](https://gugu.mintlify.site/) · [官网](https://gugu.nextmind.space/zh/)
 
-中文用户指南，使用 Mintlify 和 MDX。英文版在 `en/` 逐页对照，导航通过语言切换进入，术语见 [英文术语表](maintenance/glossary-en.md)。已有页面地址保持不变；导航覆盖全部三十五篇正文。
+中文用户指南，使用 Mintlify 和 MDX。英文版在 `en/` 逐页对照，导航通过语言切换进入，术语见 [英文术语表](maintenance/glossary-en.md)。已有页面地址保持不变（`projects` 改为 `mounted-folders`，`docs.json` 里配了重定向）；导航覆盖全部三十五篇正文。
 
 ## 本地预览与检查
 
@@ -20,9 +20,9 @@ npx mint@4.2.1072 broken-links
 
 - 开始：`index`、`quickstart`、`concepts`、`interface`。
 - 照着做：`guides/research`、`guides/assistant-follow-up`、`examples`。
-- 任务与项目：`tasks`、`projects`、`schedules`、`assistant`。
+- 任务与助理：`tasks`、`schedules`、`assistant`。
 - Agent：`agents`。
-- 一起协作：`chat`、`groups`、`topics`、`folder`、`contacts`、`forum`。
+- 一起协作：`chat`、`groups`、`mounted-folders`、`topics`、`folder`、`contacts`、`forum`。
 - 使用 App：`apps`。
 - 贡献 App：`apps/contribute`、`extensions`、`apps/manifest`、`extension-api`、`apps/development`、`apps/publishing`、`apps/policies`、`apps/maintenance`。
 - 设备与手机：`devices`、`mobile`、`resource-monitor`。

@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "luma",
   "name": "咕咕",
-  "description": "咕咕使用指南：个人助理、任务、项目、App 与多人协作。短教程、可改用的示例和演示视频。",
+  "description": "咕咕使用指南：个人助理、任务、群、App 与多人协作。短教程、可改用的示例和演示视频。",
   "colors": {
     "primary": "#1D1A1A",
     "light": "#EFEBE7",
@@ -49,10 +49,9 @@
             ]
           },
           {
-            "group": "任务与项目",
+            "group": "任务与助理",
             "pages": [
               "tasks",
-              "projects",
               "schedules",
               "assistant"
             ]
@@ -68,6 +67,7 @@
             "pages": [
               "chat",
               "groups",
+              "mounted-folders",
               "topics",
               "folder",
               "contacts",
@@ -150,10 +150,9 @@
             ]
           },
           {
-            "group": "Tasks and projects",
+            "group": "Tasks and assistant",
             "pages": [
               "en/tasks",
-              "en/projects",
               "en/schedules",
               "en/assistant"
             ]
@@ -169,6 +168,7 @@
             "pages": [
               "en/chat",
               "en/groups",
+              "en/mounted-folders",
               "en/topics",
               "en/folder",
               "en/contacts",
@@ -219,6 +219,16 @@
       }
     ]
   },
+  "redirects": [
+    {
+      "source": "/projects",
+      "destination": "/mounted-folders"
+    },
+    {
+      "source": "/en/projects",
+      "destination": "/en/mounted-folders"
+    }
+  ],
   "contextual": {
     "options": [
       "copy",
