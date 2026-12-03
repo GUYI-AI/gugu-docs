@@ -8,30 +8,41 @@
 
 实测结果：会议记录生成、文件打开、同一会话修改同一文件已完成；项目现有目录添加与目录核对已完成；三张阅读卡已实际读出资料表并逐项对照，确认后在同一任务生成并打开组会提纲。助理只核对介绍、命名和运行位置页面，未为文档验收新开常驻助理，派活、记忆和跨设备接力仍按源码/预期核对，不声称全链实测。
 
-实测修正：桌面入口为「项目 → 新建会话」、项目空选为「未选择项目」、添加项目有三个入口；Git 仓库中的子目录可能升为仓库根目录，已写明发送前查路径及独立练习目录。服务不可用、积分不足、文件写出后容量不足均真实遇到，恢复条目以这些可观察情况编写。
+实测修正（10 月旧界面，已过时）：桌面入口为「项目 → 新建会话」、项目空选为「未选择项目」、添加项目有三个入口；Git 仓库中的子目录可能升为仓库根目录，已写明发送前查路径及独立练习目录。服务不可用、积分不足、文件写出后容量不足均真实遇到，恢复条目以这些可观察情况编写。
 
-## 2026-10-30 全面翻新（当前依据）
+## 2026-12 只有群（当前依据）
+
+本节按 GUYI-AI/gugu `feat/groups-only`（`40fe697e`）核对，证据是源码与界面文案，没有新做产品实测。产品里只有群，私聊也是群；没有项目、项目群和「未选择项目」。群可以挂某台设备上的文件夹（设备 + 路径），挂不挂群都一样；在群里创建的 Agent 在挂着的文件夹里干活，不选文件夹时在咕咕管理的任务目录里干活。一个文件只有一份内容，没有版本；「临时 / 持续保存」只管云端那份留多久，到期不删文件本身。与下方各节冲突时以本节为准；`projects` 页已改为 `mounted-folders`，旧地址在 `docs.json` 重定向。
+
+| 页面 | 用户问题 | 代码查证入口（GUYI-AI/gugu feat/groups-only 40fe697e，仓库相对路径） |
+|---|---|---|
+| mounted-folders、groups、research | 怎么给群挂文件夹、取消挂载 | apps/desktop/src/components/chat/GroupFoldersSection.tsx；GroupDetailsMain.tsx；lib/groups/groupMounts.ts；zh-CN/messaging.ts、en-US/messaging.ts group.folders.* |
+| mounted-folders、tasks、quickstart | 创建 Agent 时怎么选电脑和文件夹、默认用哪个 | apps/desktop/src/session/renderer/features/sessions/agent-creation-block.tsx；composer-device-folder-pickers.tsx；group-agent-creation.tsx；new-session-page.tsx；localization/messages.ts groupAgent.*、newAgent.*；messages-session-workflows.ts session.newTask*、session.deviceLocal |
+| interface | 侧栏有什么、我的菜单在哪 | apps/desktop/src/session/renderer/features/sidebar/sidebar-one-list-chrome.tsx（SidebarOneListTop、SidebarOneListFoot）；inner-sidebar.tsx；apps/desktop/src/components/me/MeMenu.tsx；localization/messages.ts sidebar.*；zh-CN/main.ts shell.* |
+| interface | 搜索和快速切换 | features/sidebar/sidebar-search-trigger.tsx；features/command-palette/go-to.tsx（Mod+K / Mod+O，`>` 切命令） |
+| interface、groups | 群的详情在哪、里面有什么 | components/chat/ChatBlockHead.tsx；ChatConversationCard.tsx；GroupDetailsMain.tsx；ChatDetailsQuickActions.tsx；zh-CN/messaging.ts conversationCard.*、header.details |
+| interface、quickstart | 示例「周末去杭州」是什么 | features/sample-project/sample-conversion.ts（发出第一句后变成自己的群，挂着示例文件夹）；localization/messages-projects.ts projects.sample.* |
+| folder、devices、settings、troubleshooting | 文件存在哪、云端那份留多久、到期后还能不能打开 | apps/desktop/preinstalled-apps/workspace/app.js（keepTemporary、keepPermanent、pickTemporary、pickPermanent、expired、storedOn*）；zh-CN/settings.ts fileStorage.* |
+| mobile、contacts | 手机「伙伴」里有什么 | apps/desktop/src/mobile/partners/PhonePartnersPage.tsx；zh-CN/main.ts partners.* |
+| extension-api | `files.replace` 怎么防并发、只读文件怎么改 | apps/desktop/src/session/shared/extensions/authoring-guide.ts（files.replace expectedUpdatedAt、content-changed、read-only、files.copy；session 上下文字段；linkTo 种类） |
+
+## 2026-10-30 全面翻新（群、文件夹、侧栏部分已被 2026-12 节取代）
 
 本轮按 OpenDCAI/gugu dev `837d8ec`（10-30）与 GUYI-AI/gugu-apps `e22d540` 逐页重核并改写全部正文，新增 interface、topics、folder、apps/contribute。证据是源码与界面文案核对，没有新做产品实测；与下方旧小节冲突时以本节为准。下方旧小节的路径出自已冻结的旧私仓 `nmhjklnm/gugu` 与其 `behavior/`，只作历史出处。
 
 界面结构变化：最左栏的「项目」「对话」合进「消息」（内分「项目 | 对话」页签）；手机底栏只剩「消息 · 伙伴」。App API 当前为 22；`platforms` 安装与上架必填。
 
-### 入门、任务与项目
+### 入门与任务
 
 | 页面 | 用户问题 | 代码查证入口（OpenDCAI/gugu dev 837d8ec，仓库相对路径） |
 |---|---|---|
 | interface | 最左栏有哪些入口、各去哪里 | apps/desktop/src/components/Sidebar.tsx（Sidebar、AssistantRailTop、AppsOnRail、DockItem、HelpOnRail）；apps/desktop/src/i18n/locales/zh-CN/main.ts、en-US/main.ts（shell.messages / contacts / library / apps / settings、appOpen / appOpenInWindow / appUnpin / appQuit）；zh-CN/assistant.ts railEntry |
-| interface | 项目和对话去哪了、怎么合在一起 | apps/desktop/src/session/renderer/features/sidebar/left-sidebar.tsx；sidebar-list-switch.tsx；sidebar-chats-section.tsx；sidebar-sessions-section.tsx；apps/desktop/src/session/renderer/localization/messages.ts（sidebar.projects / chats / listLayout / listMerged / listSplit / newTask / sessionHistory / scheduled / pinned / tasks / addProject / newGroupChat / addContact） |
 | interface | 怎么快速搜索、切到命令 | apps/desktop/src/session/renderer/features/sidebar/sidebar-search-trigger.tsx；apps/desktop/src/session/shared/commands.ts（app.quickSwitcher Mod+O、app.commandPalette）；apps/desktop/src/session/renderer/lib/components/app-keyboard-shortcuts.tsx；messages.ts palette.prefixHint |
 | interface | ⌘1 / ⌘2 快捷键 | apps/desktop/src/layouts/MainLayout.tsx（metaKey 1/2 handler） |
 | interface | 在哪新建 Agent | apps/desktop/src/components/WindowTitleBar.tsx（文件 → 新建 Agent）；apps/desktop/src/lib/window-chrome.ts hasWindowTitlebarRow（仅 Windows）；apps/desktop/src/components/contacts/ContactsCreateAgentButton.tsx；zh-CN/messaging.ts memberList.createAgent |
 | interface | 群聊顶部按钮 | apps/desktop/src/components/chat/ChatHeaderActions.tsx；chatFolderName.ts；PinnedTopicTabs.tsx；GroupTopicsMenuItem.tsx；zh-CN/messaging.ts header.*、topic.pins |
 | interface | 手机布局、我的、助理入口 | apps/desktop/src/layouts/MainLayout.tsx（MOBILE_TABS、PhoneAssistantRow、PhoneMeButton）；apps/desktop/src/mobile/PhoneMeButton.tsx；apps/desktop/src/mobile/assistant/PhoneAssistantRow.tsx；apps/desktop/src/mobile/assistant/MobileAssistantApp.tsx |
 | interface、quickstart | 导览怎么看、怎么重看 | apps/desktop/src/lib/productTour.ts；apps/desktop/src/components/productTour/tourTargets.ts；apps/desktop/src/components/firstRun/FirstRunGate.tsx（tourChoice）；zh-CN/productTour.ts help.*；zh-CN/main.ts firstRun.tourChoice* |
-| quickstart、interface | 示例项目是什么 | apps/desktop/src/session/renderer/features/sidebar/sample-project-row.tsx；features/sample-project/use-sample-project.ts；localization/messages-projects.ts projects.sample.* |
-| quickstart、tasks | 新建任务从哪开始、设备和项目怎么选 | apps/desktop/src/session/renderer/features/sessions/new-session-page.tsx；composer-context-tray.tsx；localization/messages-session-workflows.ts（task.newTask、task.deviceLocal、task.projectNone）；zh-CN/main.ts firstRun.harnessTitle |
-| index、concepts、projects、research | 项目群能不能拉别人 | zh-CN/messaging.ts、en-US/messaging.ts group.projectGroupNoInvite |
-| research、projects | 怎么添加项目、给项目加文件夹 | apps/desktop/src/session/renderer/features/sidebar/add-project-menu-items.tsx；projects-group-label.tsx；remote-project-menu-items.tsx；project-item.tsx（行上「+」= sidebar.newSession）；features/projects/components/main-panel/project-folder-card.tsx、project-folder-stage.tsx、project-folder-menu.tsx；localization/messages-projects.ts projects.create.*、projects.folders.* |
 | tasks、research | Fork、侧边聊天的位置和条件 | apps/desktop/src/session/renderer/features/sidebar/sidebar-session-item.tsx（sidebar.forkSession 右键菜单）；features/sessions/tab-bar-actions.tsx（workspace.sideTask、sideTaskUnavailable） |
 | tasks | 归档后从哪恢复 | localization/messages.ts sidebar.sessionHistory；messages-session-workflows.ts sessionHistory.restore；features/session-history/session-history-view.tsx |
 | tasks | 并排页签菜单、App 退出 | localization/messages.ts tabs.splitRight / splitDown / separatePair；components/Sidebar.tsx DockItem（拖动只排序） |
@@ -58,7 +69,6 @@
 | groups | 谁能改倾听模式 | components/chat/useListenModeEditControls.ts:52；components/chat/MemberListPanel.tsx ListenModeToggle；messaging group.memberList.listen |
 | groups | 群设置与群管理有哪些项 | components/chat/GroupMembersSection.tsx:285-310；components/chat/GroupSettingsManagePage.tsx；components/chat/groupSettingsUi.tsx MemberInviteLink / GroupInviteLinkBlock；components/chat/ChatDetailsMenuItems.tsx |
 | groups | Agent 太多时怎么处理 | components/chat/AgentFloodThresholdSetting.tsx；components/chat/AgentFloodSystemNotice.tsx |
-| groups | 项目群和群聊的区别 | messaging group.projectGroupNoInvite；components/chat/GroupSettingsManagePage.tsx:56 |
 | contacts | 联系人与伙伴入口 | components/Sidebar.tsx；mobile/PhoneTabBar.tsx；mobile/partners/PhonePartnersPage.tsx、PhoneProjectContacts.tsx |
 | contacts | 怎么分享或公开 Agent | components/contacts/ContactDetail.tsx（inviteToAgent、setPublic、requestJoin）；components/agentsettings/AgentSharePane.tsx；components/sessionpage/AgentSharePopover.tsx；layouts/MainLayout.tsx:1376-1400 |
 | forum | 安装要求、悬赏上限、指派 | gugu-apps sources/forum/manifest.json（0.1.5，engines gugu >=0.2.57）、forum.js、forum.html；zh-CN/messaging.ts forum.consent.error.activeLimit |
@@ -72,7 +82,7 @@
 | devices | What happens when a server is out of date? | settings.ts devices.link.{updating,waitingIdle,updateNow,updateNowConfirm,reinstall} |
 | devices, integrations | What can tasks on this computer use, and how do I pause it? | settings.ts devices.deviceActions.*; apps/desktop/src/components/settings/DevicesSection.tsx; apps/desktop/src/components/settings/DeviceActionsPage.tsx; apps/desktop/electron/device-actions/families/*.ts (platforms per group); computer-control-window.ts |
 | devices, mobile | Can my Android phone run tasks? | commit 067c2c899; apps/mobile/runtime/README.md; settings.ts devices.kind.phone, devices.connectMore.steps.android3, devices.phoneActions.localAgentOnly |
-| mobile | Where are messages, projects and Me on the phone? | packages/core/src/shared/enums/sidebarTabModels.ts MOBILE_TABS; apps/desktop/src/layouts/MainLayout.tsx (PhoneAssistantRow, PhoneMeButton); apps/desktop/src/mobile/PhoneMeButton.tsx; apps/desktop/src/mobile/partners/PhonePartnersPage.tsx; zh-CN/main.ts shell.{messagesMobile,partnersMobile}, partners.projects |
+| mobile | Where are messages, partners and Me on the phone? | packages/core/src/shared/enums/sidebarTabModels.ts MOBILE_TABS; apps/desktop/src/layouts/MainLayout.tsx (PhoneAssistantRow, PhoneMeButton); apps/desktop/src/mobile/PhoneMeButton.tsx; apps/desktop/src/mobile/partners/PhonePartnersPage.tsx; zh-CN/main.ts shell.{messagesMobile,partnersMobile}, partners.{friends,groupAgents} |
 | mobile | How do I enable phone tasks and Skills? | apps/desktop/src/mobile/local-agent/PhoneAgentHostControl.tsx; PhoneTaskSkillsButton.tsx; apps/desktop/src/mobile/agent-watch/task-flow-catalog.ts; CreateOptionsPill.tsx; PhoneHostSetupEntry.tsx |
 | mobile, integrations | Which phone data can tasks read? | apps/desktop/src/mobile/phone-device/PhoneDeviceActionsPage.tsx; PhonePermissionsList.tsx; phonePermissionRows.ts; settings.ts devices.phoneActions.groupDescription |
 | mobile | What can I open from a task on the phone? | zh-CN/main.ts agentWatch.output.*, agentWatch.offline.*; packages/session-core/src/session-record/contract.ts OPENED_FILE_MAX_BYTES |
@@ -108,7 +118,6 @@
 
 | 用户问题与正文 | 产品依据 | 当前实现的查证入口 |
 |---|---|---|
-| 第一次任务是否必须建项目：quickstart、concepts | behavior/session-page-flows.md；behavior/assistant-app.md | localization/messages-session-workflows.ts 中 task.projectSkip；features/sessions/new-session-page |
 | 新建与分叉何时开始执行：tasks | behavior/session-resume.md；.spec/project/apps/desktop-host/agent-runtime/session-initial-status/spec.md | session/shared/core/sessions/initial-agent-status.ts |
 | Agent、模型、设备是不是一回事：concepts、agents、models | behavior/model-access.md；behavior/session-page-comm.md | features/sessions/session-config/harness-model-field.tsx；session-config |
 | 标题与点名用的名字：concepts | .spec/project/apps/desktop-host/session-addressing-identity/spec.md | electron/unified-session-message.ts；session-title-utils.ts |
@@ -119,9 +128,6 @@
 | 侧边任务是否保留：tasks | behavior/session-resume.md | features/sessions/acp/side-chat-tab-provider.tsx 中 isPersistent；codex-app-server-acp.mjs 的 ephemeralFork |
 | 归档会不会停执行：tasks、troubleshooting | behavior/session-page-flows.md；当前归档确认文案 | electron/session/main/core/sessions/archiveSession.ts 中 archiveOne：先 stopSessionRuntime 再记录归档 |
 | 并排与拆开的效果：tasks | behavior/session-page.md 的并排段 | features/tabs/pane-store.ts；pane-layout-store.ts；pane-pair.test.ts 供定位场景 |
-| 临时任务和长期项目怎么选：concepts、guides | behavior/assistant-app.md；behavior/projects.md | features/projects；features/sessions/new-session-page |
-| 跨设备项目是否同步文件：projects、devices | behavior/projects.md；behavior/gugu-server-multi-device.md | features/projects/stores/project-manager.ts |
-| 摘除文件夹是否删内容：projects | behavior/projects.md 的摘除目录段 | features/projects/stores/project-manager.ts；当前摘除与归档流程 |
 | 群里只 @ A，B 会收到任务吗：groups | behavior/group-routing.md | messaging/composer；store/chatOutboxWiring.ts；投递域代码 |
 | 话题可见与参与通知：chat、groups | behavior/topics.md | hooks/useTopicSurface.ts；components/chat/TopicSplitPane.tsx；messageActionItems.ts |
 | 为什么 Agent 统一变被动：groups、troubleshooting | behavior/topics.md 的数量阈值段 | components/chat/MemberListPanel.tsx；话题与群的响应档位逻辑 |
