@@ -1,0 +1,59 @@
+---
+title: "Mount folders on a group"
+description: "Mount a folder from one of your devices on a group, and Agents created in that group work there. Folders can be on different devices."
+---
+
+A paper's manuscript, experiment code and figure assets can sit in different directories on different devices. Mount those folders on one group. When you create an Agent in the group, pick one of them: the Agent works in that folder on that device, and hands off results in the group.
+
+A mounted folder is a path on one device. You mount folders from a group's **Details**. Mounting a folder changes nothing else about the group: its members, invites, collaboration rules, search and its place in the list stay the same. The same folder can be mounted on several groups.
+
+## Mount a folder
+
+Open the group's **Details**: click the group name at the top of the chat, then **Details** on the card that opens. The **Folders** section lists the folders you mounted on this group, each with the device name on the left and the path on the right.
+
+1. Click **Mount a folder**. The devices on your account are listed below it. Offline devices cannot be picked.
+2. Pick this computer to open the system folder picker; pick another device to browse its folders. A sleeping cloud computer is woken first; if it does not wake, you are told its folders cannot be picked.
+3. The folder you choose appears in the **Folders** section.
+
+Before anything is mounted, the section reads **No folders mounted yet**. Folders other members mounted show only the member's name and a count, such as **2 folders**, without paths. **Details** on the phone is read-only; mount and unmount on desktop.
+
+Mounting does not change anything inside the folder, and the folder does not need to be a Git repository. **Files** in **Details** is something else: the files the group shares; see [Group folder](/en/folder).
+
+## Create an Agent in a mounted folder
+
+On desktop, opening a group adds a column to the left of the chat: the group name at the top, a **Create agent** row below it, then **My topics** and **My agents**. Click **Create agent** to open **Create an Agent in this group**. Above the input box are two choices:
+
+| Choice | Options |
+|---|---|
+| Where to run it | Every device on your account; offline ones are marked |
+| Choose a folder | The folder marked **Last used in this group**, and the folders you mounted on this group on that device; **Choose another folder…** to pick another one on that device; **No folder** |
+
+The default is the folder last used in this group. Without one, it is the first folder you mounted on this group on the chosen device.
+
+- With a folder chosen, the Agent works in that folder.
+- **Choose another folder…** is for this one Agent; it does not mount the folder on the group.
+- With **No folder**, or when the group has no folder mounted, the Agent works in a task folder Gugu manages.
+
+Say what it should do and send it; it starts working. Everyone in the group can see it.
+
+| Folder and device | Work to give an Agent |
+|---|---|
+| Manuscript · laptop | Revise the abstract, check citations |
+| Experiment code · Linux server | Run experiments, output a results table |
+| Figure assets · desktop | Tidy images, prepare slides |
+
+## Hand off between Agents on two devices
+
+> When the experiments are done, post the parameters, the results table and anything still unconfirmed to this group, put the table in the [group folder](/en/folder), then ask the writing Agent to revise the paper from it.
+
+A mounted folder is not synced to other devices, and an Agent on another device cannot read your local paths. Put files you want to hand over into the [group folder](/en/folder) of a group or private chat you are both in; message attachments are stored there too. When you mention code, name the branch or version.
+
+When a device is offline, its folders are still listed under **Folders**. If you create an Agent on that device, your draft is kept; send it once the device is back online, or pick another device. Offline or unreadable does not mean the material is gone.
+
+## Unmount a folder
+
+Under **Folders**, click **Unmount** (✕) at the end of your row. Only the mount is removed: the files on disk, Agents already created and the group's chat history all stay.
+
+<Note>Links to former projects inside Gugu now open the matching group; the docs' old Projects page redirects here.</Note>
+
+For an example from a material folder to a finished result, see [Turn papers into a meeting outline](/en/guides/research).

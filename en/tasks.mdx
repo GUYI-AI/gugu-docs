@@ -9,7 +9,7 @@ The task workspace is for work that needs doing. Each task is run by one Agent. 
 
 ## Start and continue
 
-On desktop, click **Messages** on the left rail, then **New task** on the **Projects** tab. Choose the engine, model and device, and send it with your first request. For a one-off task you can leave **No project selected**; it is listed in the sidebar's **Tasks** section. To work on existing material, click **+** on a project row to start a task in that [project](/en/projects), or start from a specific folder in the project.
+On desktop, click **Create agent** at the top of the sidebar. Choose the Agent, model, computer and folder, and send it with your first request. For a one-off task, leave the folder as **No folder**; the Agent works in a task folder Gugu manages. To work on existing material, create the Agent in a group that has the material folder mounted, or use **Choose another folder…** to pick a folder on that computer; see [Mount folders on a group](/en/mounted-folders).
 
 > Turn these experiment results into a table and mark missing items. Don't modify the raw data yet. Save the result separately as Markdown.
 
@@ -28,7 +28,7 @@ While the Agent is working, you can add your next message. Queued messages appea
 | Send in the original task | Continue or add requirements, keeping the current context |
 | Edit an earlier request | Click **Edit message** under a supported message and send again. The conversation goes back to just before that message, and later messages leave the active context. Files and external actions are not undone |
 | Right-click a task in the sidebar → **Fork task** | Keep the original approach and try another path. The fork inherits the context, and each task continues independently; they may still share a working directory |
-| **+** on the tab bar → **Side chat** | Branch off briefly to look something up. It branches from the current context and disappears when you quit the app. It needs a project on this computer and an engine that supports forking |
+| **+** on the tab bar → **Side chat** | Branch off briefly to look something up. It branches from the current context and disappears when you quit the app. It needs an Agent working on this computer and an engine that supports forking |
 
 Message editing is available only when the current Agent and its history support it. It may be unavailable while the Agent is working or messages are queued. Save any result you need to keep first. Forking the context does not copy a running terminal.
 
@@ -52,6 +52,6 @@ A layout made of several tasks is kept as a group, so you can switch to another 
 
 ## Finish and archive
 
-When done, you can archive the task. It is hidden from the list, a running Agent stops, and nothing is deleted. You can undo right after. Later, find it under **Task history** on the **Projects** tab and click **Restore** to put it back in the list.
+When done, you can archive the task. It is hidden from the list, a running Agent stops, and nothing is deleted. You can undo right after. Later, find it under **Agent history** at the bottom of the sidebar and click **Restore** to put it back in the list.
 
 To interrupt only the current turn, use **Stop**. If you want it to keep working later, keep the task.

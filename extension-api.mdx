@@ -35,7 +35,7 @@ window.gugu.getContext().then((context) => {
 | 字段 | 何时出现 |
 | --- | --- |
 | `chat` | 群或私聊的侧面板：`id`、`name`、`kind`、`groupId`、`members` |
-| `session` | 任务页面：`id`、`agentId`、`projectId`；有文件权限时有 `root`；在其他电脑上时有 `deviceId`、`deviceLabel` |
+| `session` | 任务页面：`id`、`agentId`，在群里时有 `chatId`；有文件权限时有 `root`；在其他电脑上时有 `deviceId`、`deviceLabel` |
 | `file` | 为某个文件打开的页面；直接传给 `files.open` |
 | `operator` | 人在操作（`{ kind: 'person' }`）还是 Agent 在操作 |
 | `capabilities` | 当前实际有效的权限，已扣除撤销的 |
@@ -52,7 +52,7 @@ window.gugu.getContext().then((context) => {
 | `modal.open` / `modal.close` | 用自己包内的 HTML 打开咕咕的对话框，返回结果；取消时为 null | API 11 |
 | `sendToBackground` / `onBackgroundMessage` | 页面与自己的后台页通信 | 免费 |
 | `broadcastToViews` / `onViewMessage` | 后台页向页面广播与接收 | 免费 |
-| `linkTo` | 生成聊天、文件、任务、项目或 App 的链接 | API 13 |
+| `linkTo` | 生成聊天、文件、任务或 App 的链接 | API 13 |
 | `openLink` | 打开这样的链接；页面中需要人的点击或按键 | API 13 |
 | `onLink` | 收到指向自己的链接 | 免费 |
 | `showMessage` / `showSession` | 人点击后跳到某条消息或某个任务 | 点击或按键 |
@@ -100,9 +100,9 @@ API 15 起，`gugu.dispatch(text, options)` 是唯一的交付方式。
 | `files.mkdir` / `move` | 群文件夹的目录与移动 | `files:write` |
 | `files.upload` / `download` | 上传和下载；打开选择器需要点击 | `upload` 需 `files:write`；`download` 多个文件需 API 20 |
 | `files.openWith` | 用使用者选定或声明的 App 打开 | 点击或按键 |
-| `files.replace` / `versions` / `readVersion` | 二进制文件换新版本与历史 | 按文件权限 |
+| `files.replace` | 整体换掉二进制文件的内容。传 `{ expectedUpdatedAt: entry.updatedAt }`，期间有人改过就返回 `content-changed`；只读文件返回 `read-only`，改 `files.copy` 得到的副本。一个文件只有一份内容，没有历史版本 | 按文件权限 |
 | `files.onChanged` | 文件列表变化 | `files:read` |
-| `files.keep` | 群文件的云端副本保留一段时间或一直保留 | `files:write`，API 19；多个文件需 API 20 |
+| `files.keep` | 群文件云端那份的保留方式：设为临时（到期清除云端那份）或持续保存 | `files:write`，API 19；多个文件需 API 20 |
 | `files.viewPreferences` | 群文件夹是否显示 App 数据文件 | `files:read`，API 18 |
 
 API 18 起，App 内部状态文件可以用 `files.create(..., { appData: true })` 创建，或用 `files.open(ref, { appData: true })` 标记。群文件夹视图默认隐藏这些文件；接口、Agent 和链接仍能访问。不要标记使用者自己的文档。

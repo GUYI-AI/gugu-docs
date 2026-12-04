@@ -16,7 +16,7 @@ A task runs on the selected device and uses that machine's files and programs. T
 | Read calendar, SMS, or photos on your phone | This phone, see [Mobile](/en/mobile) |
 | A personal assistant for ongoing questions and follow-up | Your own computer chosen during setup, or the cloud if your plan includes it |
 
-After you sign in to the desktop app with the same account, this computer appears in **Settings → Devices**. Choose a device when creating a new task, or pick a folder on that device from a project card.
+After you sign in to the desktop app with the same account, this computer appears in **Settings → Devices**. When creating an Agent, pick the computer and folder above the input box; you can also pick a folder on that device that is mounted on a group.
 
 ## Add another machine
 
@@ -37,7 +37,7 @@ curl -fsSL https://download.gugu.nextmind.space/releases/server/install.sh | sh
 
 This command installs the stable release. Beta users should copy the command shown on the add page, which already carries the release channel. After installing, sign in as prompted, confirm the device with the link and short code, then check the device list.
 
-<Note>Remote tunnel and cross-device projects follow the current Beta. The sign-in confirmation page shows the device being connected. Only allow it if you just ran the sign-in yourself.</Note>
+<Note>Remote tunnel and mounting folders from other devices on a group follow the current Beta. The sign-in confirmation page shows the device being connected. Only allow it if you just ran the sign-in yourself.</Note>
 
 If the picker says a machine supports **Work** only, add a Remote SSH connection to it from this computer to use **Code**.
 
@@ -72,7 +72,9 @@ When a computer is off, offline, or its service stops, the interface shows it as
 
 ## Files are not synced automatically
 
-A project can attach folders from different devices, but file contents stay on each machine. To deliver across devices, use attachments, a group folder, or a repository everyone can reach.
+A group can have folders from different devices mounted, but file contents stay on each machine; see [Mount folders on a group](/en/mounted-folders). In gugu there is one way to deliver files across devices: put them in the [group folder](/en/folder) of a group or private chat you are both in. Message attachments are stored there too.
+
+Where a group folder file is stored depends only on the sending device's choice in **Settings → File storage**, never on the group. With **Keep on this device**, the file stays on the device it was sent from: that device reads it directly, a computer that can reach it over SSH reads it over SSH, and for anyone else the device uploads it to the cloud the first time they open it. While that device is offline, such a file cannot be opened.
 
 Regular tasks run on the selected device. Where the personal assistant runs is managed through setup and moving in [Personal assistant](/en/assistant).
 

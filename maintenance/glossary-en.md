@@ -6,10 +6,12 @@ English pages live under `en/` and mirror the Chinese pages one to one. Interfac
 |---|---|---|
 | 咕咕 | gugu | Lowercase brand in prose. Keep exact client labels such as **Set up my Gugu**, **Gugu ID**, and the phone tab **Gugu** unchanged until the client is renamed. |
 | 任务 | task / **Tasks** | Sidebar and settings label |
-| 新建会话 / 新建任务 | **New Task** / New task | Button label is "New Task" |
-| 项目 | project / **Projects** | 设置 → 项目 is labeled **Tasks** in the client |
-| 未选择项目 | **No project selected** | |
-| 使用现有文件夹 | **Use an existing folder** | |
+| 创建 Agent / 新建 Agent | **Create agent** / **New agent** | Sidebar button / page title |
+| 设置 → 项目 | **Projects** | Settings page (defaults for new Agents); label as the current client shows it |
+| 挂文件夹 / 取消挂载 | **Mount a folder** / **Unmount** | Group **Details** → **Folders** |
+| 不用文件夹 | **No folder** | Folder picker when creating an Agent |
+| 选其他文件夹… | **Choose another folder…** | |
+| 持续保存 / 设为持续保存 | **Kept** / **Keep** | Group folder keep options |
 | 个人助理 / 助理 | personal assistant / assistant | Client says "the assistant" |
 | 开通我的咕咕 | **Set up my Gugu** | |
 | 动态 | **Activity** | Assistant tab |
