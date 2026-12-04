@@ -102,7 +102,7 @@ Open every file with `gugu.files`. Do not keep a second copy of a group's data.
 | `files.openWith` | Opens with the App the person chose or that claims the file | Click or key |
 | `files.replace` | Replaces a binary file's whole content. Pass `{ expectedUpdatedAt: entry.updatedAt }`; if someone changed it in between you get `content-changed`. A read-only file gives `read-only`; change a copy from `files.copy` instead. A file has one content and no version history | By file access |
 | `files.onChanged` | Changes to a file list | `files:read` |
-| `files.keep` | Keep a chat file's cloud copy for a while or for good | `files:write`, API 19; several files need API 20 |
+| `files.keep` | How long a chat file's cloud copy is kept: temporary (cleared when it expires) or kept | `files:write`, API 19; several files need API 20 |
 | `files.viewPreferences` | Whether the chat folder shows App data files | `files:read`, API 18 |
 
 From API 18, an App's internal state files can be created with `files.create(..., { appData: true })` or marked with `files.open(ref, { appData: true })`. The folder view hides them by default; APIs, Agents and links still reach them. Do not mark the person's own documents.

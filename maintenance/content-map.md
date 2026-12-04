@@ -12,9 +12,9 @@
 
 ## 2026-12 只有群（当前依据）
 
-本节按 GUYI-AI/gugu `feat/groups-only`（`40fe697e`）核对，证据是源码与界面文案，没有新做产品实测。产品里只有群，私聊也是群；没有项目、项目群和「未选择项目」。群可以挂某台设备上的文件夹（设备 + 路径），挂不挂群都一样；在群里创建的 Agent 在挂着的文件夹里干活，不选文件夹时在咕咕管理的任务目录里干活。一个文件只有一份内容，没有版本；「临时 / 持续保存」只管云端那份留多久，到期不删文件本身。与下方各节冲突时以本节为准；`projects` 页已改为 `mounted-folders`，旧地址在 `docs.json` 重定向。
+本节按 GUYI-AI/gugu #4475（groups only，已合入 dev）核对，证据是源码与界面文案，没有新做产品实测。产品里只有群，私聊也是群；没有项目、项目群和「未选择项目」。群可以挂某台设备上的文件夹（设备 + 路径），挂不挂群都一样；在群里创建的 Agent 在挂着的文件夹里干活，不选文件夹时在咕咕管理的任务目录里干活。一个文件只有一份内容，没有版本；「临时 / 持续保存」只管云端那份留多久，到期不删文件本身。与下方各节冲突时以本节为准；`projects` 页已改为 `mounted-folders`，旧地址在 `docs.json` 重定向。
 
-| 页面 | 用户问题 | 代码查证入口（GUYI-AI/gugu feat/groups-only 40fe697e，仓库相对路径） |
+| 页面 | 用户问题 | 代码查证入口（GUYI-AI/gugu #4475 合入后的 dev，仓库相对路径） |
 |---|---|---|
 | mounted-folders、groups、research | 怎么给群挂文件夹、取消挂载 | apps/desktop/src/components/chat/GroupFoldersSection.tsx；GroupDetailsMain.tsx；lib/groups/groupMounts.ts；zh-CN/messaging.ts、en-US/messaging.ts group.folders.* |
 | mounted-folders、tasks、quickstart | 创建 Agent 时怎么选电脑和文件夹、默认用哪个 | apps/desktop/src/session/renderer/features/sessions/agent-creation-block.tsx；composer-device-folder-pickers.tsx；group-agent-creation.tsx；new-session-page.tsx；localization/messages.ts groupAgent.*、newAgent.*；messages-session-workflows.ts session.newTask*、session.deviceLocal |
