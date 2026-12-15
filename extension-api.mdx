@@ -132,11 +132,9 @@ JSON 文件通过 `f.data` 按字段读写，`f.transact` 合并一次操作，`
 
 API 22 起，工具程序可以用 `gugu.projection.create(driver)` 发布本机画面（PNG、JPEG 或 WebP，每张解码后最多 512 KiB），同一 App 的任务页面用 `gugu.projection.mount` 显示并转交输入。画面只在本机传递。
 
-## 聊天与论坛
+## 聊天
 
 `chat:read`（API 6）提供 `gugu.chats.list`、`chats.members`、`messages.history`、`messages.search`。结果为 `messages` 与 `next`，把 `next` 作为 `before` 继续翻页，直到 `null`。只返回调用者有权看到的内容。
-
-`gugu.forum`（API 9）提供 list、read、post、reply、react、remove、block、assign、award 和 onChanged。读取不需要权限，写入需要人的点击。涉及积分和指派 Agent 时由咕咕弹出确认；返回 `confirming: true` 表示确认还没结束，订阅事件后再读结果。
 
 ## 产品内指南
 
@@ -154,5 +152,4 @@ API 22 起，工具程序可以用 `gugu.projection.create(driver)` 发布本机
 | `apps-editors` | 文本框、可编辑区域或 CodeMirror 编辑器 |
 | `apps-together` | 多人同时使用：在线状态、游戏循环、秘密信息放哪里 |
 | `apps-messages` | 聊天、成员、消息检索 |
-| `apps-forum` | 论坛、悬赏、指派与事件 |
 | `apps-fork` | 修改已有 App：派生版本、切换、合并上游更新、回馈贡献 |

@@ -22,7 +22,7 @@ npx mint@4.2.1072 broken-links
 - 照着做：`guides/research`、`guides/assistant-follow-up`、`examples`。
 - 任务与项目：`tasks`、`projects`、`schedules`、`assistant`。
 - Agent：`agents`。
-- 一起协作：`chat`、`groups`、`topics`、`folder`、`contacts`、`forum`。
+- 一起协作：`chat`、`groups`、`topics`、`folder`、`contacts`。
 - 使用 App：`apps`。
 - 贡献 App：`apps/contribute`、`extensions`、`apps/manifest`、`extension-api`、`apps/development`、`apps/publishing`、`apps/policies`、`apps/maintenance`。
 - 设备与手机：`devices`、`mobile`、`resource-monitor`。
@@ -50,7 +50,7 @@ npx mint@4.2.1072 broken-links
 
 ## App 贡献与新增参考
 
-「贡献 App」从 `apps/contribute` 总览开始，经第一个 App、manifest、App API、本地调试与测试、提交到 gugu-apps、审核与政策、版本维护，共八页。`samples/app-starter` 是可复制的三文件便签起步包（App API 12），另带 README 和 CHANGELOG。论坛、手机与资源监视器分别位于 `forum`、`mobile`、`resource-monitor`。
+「贡献 App」从 `apps/contribute` 总览开始，经第一个 App、manifest、App API、本地调试与测试、提交到 gugu-apps、审核与政策、版本维护，共八页。`samples/app-starter` 是可复制的三文件便签起步包（App API 12），另带 README 和 CHANGELOG。手机与资源监视器分别位于 `mobile` 和 `resource-monitor`。
 
 本次维护范围见 [2026-10 维护表](maintenance/product-delta-2026-10.md)，逐页依据见 [内容依据](maintenance/content-map.md)。正文统一使用「任务」，执行工具称「引擎」；已有版本截图可能仍显示旧文案。当前导航 35 页。
 

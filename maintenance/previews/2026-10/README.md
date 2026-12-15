@@ -5,7 +5,6 @@
 - apps-start-desktop：贡献章节起步。
 - publishing-desktop / publishing-mobile：市场提交流程。
 - manifest-mobile：窄屏字段表。
-- forum-desktop：论坛与社区积分。
 - resource-monitor-desktop：资源监视器帮助。
 - mobile-guide-mobile：手机端帮助。
 
