@@ -132,11 +132,9 @@ There are two ways to give Agents tools: each export of `tools.js` is one tool, 
 
 From API 22, a tools program can publish a local picture with `gugu.projection.create(driver)` (PNG, JPEG or WebP, at most 512 KiB decoded per picture), and a task page of the same App shows it and passes input back with `gugu.projection.mount`. Pictures travel only on this computer.
 
-## Chats and forum
+## Chats
 
 `chat:read` (API 6) provides `gugu.chats.list`, `chats.members`, `messages.history` and `messages.search`. Results carry `messages` and `next`; pass `next` as `before` to page until it is `null`. Only content the caller may see is returned.
-
-`gugu.forum` (API 9) provides list, read, post, reply, react, remove, block, assign, award and onChanged. Reading needs no permission; writing needs a click. Credits and assigning Agents go through gugu's own confirmation. `confirming: true` means confirmation is still open; subscribe to events and read the result again.
 
 ## In-product guides
 
@@ -154,5 +152,4 @@ From API 22, a tools program can publish a local picture with `gugu.projection.c
 | `apps-editors` | Editors on a text box, editable region or CodeMirror |
 | `apps-together` | Several people at once: presence, game loops, where secrets go |
 | `apps-messages` | Chats, members, message search |
-| `apps-forum` | Forum, bounties, assignments and events |
 | `apps-fork` | Changing an existing App: forks, switching variants, merging upstream updates, contributing back |

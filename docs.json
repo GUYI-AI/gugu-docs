@@ -70,8 +70,7 @@
               "groups",
               "topics",
               "folder",
-              "contacts",
-              "forum"
+              "contacts"
             ]
           },
           {
@@ -171,8 +170,7 @@
               "en/groups",
               "en/topics",
               "en/folder",
-              "en/contacts",
-              "en/forum"
+              "en/contacts"
             ]
           },
           {
@@ -219,6 +217,10 @@
       }
     ]
   },
+  "redirects": [
+    { "source": "/forum", "destination": "/apps" },
+    { "source": "/en/forum", "destination": "/en/apps" }
+  ],
   "contextual": {
     "options": [
       "copy",

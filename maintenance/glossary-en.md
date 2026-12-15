@@ -25,7 +25,7 @@ English pages live under `en/` and mirror the Chinese pages one to one. Interfac
 | 引擎 | engine | Tool that runs an Agent |
 | 模型 | model / **Models** | |
 | 咕咕提供的模型 | models provided by gugu | Exact picker label: **Models provided by Gugu** |
-| 模型额度 / 计费用积分 | credits | Model billing only; never use for Forum bounties |
+| 模型额度 / 计费用积分 | credits | Model billing only |
 | 订阅 / 用量 | **Subscriptions** / **Usage** | Settings pages |
 | 会员 | membership | |
 | 设备 / 本机 | **Devices** / **This device** | |
@@ -43,8 +43,6 @@ English pages live under `en/` and mirror the Chinese pages one to one. Interfac
 | 发现 / 广场 | **Discover** / **Plaza** | |
 | App / 已安装 | App / **Installed** | Capitalized, as in the client |
 | 咕咕市场 | gugu market | |
-| 论坛 / 楼主 | Forum / original poster | *doc* |
-| 论坛积分 | community points | Forum bounties; model billing stays "credits" |
 | 停用 / 退出（App） | switch off / **Quit** | |
 | 拆开（分屏） | **Separate views** | Client `tabs.separatePair` |
 | 推理强度 | **Reasoning effort** | |

@@ -61,7 +61,6 @@
 | groups | 项目群和群聊的区别 | messaging group.projectGroupNoInvite；components/chat/GroupSettingsManagePage.tsx:56 |
 | contacts | 联系人与伙伴入口 | components/Sidebar.tsx；mobile/PhoneTabBar.tsx；mobile/partners/PhonePartnersPage.tsx、PhoneProjectContacts.tsx |
 | contacts | 怎么分享或公开 Agent | components/contacts/ContactDetail.tsx（inviteToAgent、setPublic、requestJoin）；components/agentsettings/AgentSharePane.tsx；components/sessionpage/AgentSharePopover.tsx；layouts/MainLayout.tsx:1376-1400 |
-| forum | 安装要求、悬赏上限、指派 | gugu-apps sources/forum/manifest.json（0.1.5，engines gugu >=0.2.57）、forum.js、forum.html；zh-CN/messaging.ts forum.consent.error.activeLimit |
 
 ### 设备、手机与设置
 
@@ -161,8 +160,7 @@
 | extensions、apps/manifest | gugu-extension skill；behavior/tab-extensions.md | extensions/authoring-guide.ts；manifest.ts 的 strict schema、API 下限、能力数、perSession；bridge-protocol.ts API=9 |
 | extension-api | 产品内 App 指南（实际现有11篇专题） | authoring-guide.ts 各 EXTENSION_GUIDE 与 TOPICS；bridge-protocol.ts BRIDGE_VERBS；文件与 Agent 的各自范围 |
 | apps/development | gugu-extension skill；App 沙箱合同 | app-csp.ts、app-csp.test.ts；authoring-guide.ts 的 app_check、页面存活、工具程序；安装确认路径 |
-| apps/publishing、apps/policies、apps/maintenance | docs/publishing-an-extension.md；behavior/tab-extensions.md | gugu-apps README、scripts/add-version.mjs、verify.mjs、lib.mjs；apps/*.json；sources/paper-club/app、kanban/app、forum 的 manifest/README |
-| forum、models 的社区积分区别 | behavior/forum.md | extensions/app-forum-core.ts；authoring-guide.ts apps-forum；gugu-apps sources/forum 的 manifest/README/页面 |
+| apps/publishing、apps/policies、apps/maintenance | docs/publishing-an-extension.md；behavior/tab-extensions.md | gugu-apps README、scripts/add-version.mjs、verify.mjs、lib.mjs；apps/*.json；sources/paper-club/app、kanban/app 的 manifest/README |
 | resource-monitor、settings | .spec/project/apps/resource-monitor/spec.md | SettingsPage.tsx 的 InterfaceSettingsPage；ResourceMonitorSettingsCard.tsx；command-palette/resource-monitor-view.tsx；resource-monitor-store.ts |
 | mobile、devices | behavior/mobile-session-view.md；gugu-server.md、gugu-server-multi-device.md | mobile/agent-watch/ProjectsPage.tsx（项目与机器同页分组）；SessionTimelinePage.tsx、opened-output-open.ts；mobile/phone-device/PhoneDeviceActionsPage.tsx；useMobileShell.ts；server install.sh |
 
