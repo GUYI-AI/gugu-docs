@@ -7,9 +7,9 @@ gugu's client and community backend are both open source. The backend runs on yo
 
 This page covers what to prepare and the overall steps. Step-by-step commands and troubleshooting are in the English guides in the open-source repository:
 
-- [Self-hosting guide](https://github.com/OpenDCAI/gugu-supabase/blob/dev/docs/self-hosting.md)
-- [Set up SMTP email](https://github.com/OpenDCAI/gugu-supabase/blob/dev/docs/self-hosting-smtp.md)
-- [Free plan limits and troubleshooting](https://github.com/OpenDCAI/gugu-supabase/blob/dev/docs/self-hosting-free-plan.md)
+- [Self-hosting guide](https://github.com/GUYI-AI/gugu-backend/blob/dev/docs/self-hosting.md)
+- [Set up SMTP email](https://github.com/GUYI-AI/gugu-backend/blob/dev/docs/self-hosting-smtp.md)
+- [Free plan limits and troubleshooting](https://github.com/GUYI-AI/gugu-backend/blob/dev/docs/self-hosting-free-plan.md)
 
 ## What the community edition includes
 
@@ -18,7 +18,7 @@ This page covers what to prepare and the overall steps. Step-by-step commands an
 | Email verification code sign-in, contacts, friend requests | Official cloud computer |
 | Direct messages, group chats, Agents in groups, real-time message delivery | gugu models, membership, and credits |
 | Attachments, stored in your own Supabase Storage | Remote tunnel (opening this machine's terminal or browser from another computer) |
-| Local tasks, using the sign-ins or API keys of Claude Code, Codex, and similar tools on your computer | Multi-person collaborative file editing, unless you also deploy the backend repository's [file service](https://github.com/OpenDCAI/gugu-supabase/blob/dev/docs/files-service.md) |
+| Local tasks, using the sign-ins or API keys of Claude Code, Codex, and similar tools on your computer | Multi-person collaborative file editing, unless you also deploy the backend repository's [file service](https://github.com/GUYI-AI/gugu-backend/blob/dev/docs/files-service.md) |
 
 ## What to prepare
 
@@ -30,7 +30,7 @@ This page covers what to prepare and the overall steps. Step-by-step commands an
 ## Overall steps
 
 1. In the Supabase dashboard, go to **Authentication → Emails → SMTP Settings**, turn on custom SMTP, and enter the address and account from your email service. Raise the hourly sending limit as needed.
-2. Download [OpenDCAI/gugu-supabase](https://github.com/OpenDCAI/gugu-supabase) and [OpenDCAI/gugu](https://github.com/OpenDCAI/gugu). In the backend repository, run `pnpm run setup --client-dir ../gugu`. It sets up the database, Edge Functions, storage, and real-time updates, and writes the connection details into the client directory. Note that the command is `pnpm run setup`. `pnpm setup` is a different, built-in pnpm command.
+2. Download [GUYI-AI/gugu-backend](https://github.com/GUYI-AI/gugu-backend) and [GUYI-AI/gugu](https://github.com/GUYI-AI/gugu). In the backend repository, run `pnpm run setup --client-dir ../gugu`. It sets up the database, Edge Functions, storage, and real-time updates, and writes the connection details into the client directory. Note that the command is `pnpm run setup`. `pnpm setup` is a different, built-in pnpm command.
 3. In the client repository, run `pnpm install --frozen-lockfile`, then `pnpm rebuild:native`, then start the app with `GUGU_DB_TARGET=local bash scripts/dev-app.sh`.
 4. Enter your email and the 6-digit verification code you receive, then finish your profile.
 5. Models use your own account: keep the existing command-line sign-in on this computer, or connect credentials in **Settings → Subscriptions**.
@@ -53,7 +53,7 @@ To check the result: sign in with a second account, add each other as friends, c
 - 500 MB database, 1 GB file storage, 25 MB maximum per attachment.
 - At most 200 concurrent real-time connections.
 
-These numbers come from the backend repository's [free plan notes](https://github.com/OpenDCAI/gugu-supabase/blob/dev/docs/self-hosting-free-plan.md). The [Supabase pricing page](https://supabase.com/pricing) has the authoritative numbers.
+These numbers come from the backend repository's [free plan notes](https://github.com/GUYI-AI/gugu-backend/blob/dev/docs/self-hosting-free-plan.md). The [Supabase pricing page](https://supabase.com/pricing) has the authoritative numbers.
 
 ## FAQ
 
@@ -63,4 +63,4 @@ These numbers come from the backend repository's [free plan notes](https://githu
 
 **Starting the client reports that `pty.node` does not exist.** You installed dependencies but have not run `pnpm rebuild:native`.
 
-For more cases, see [Free plan limits and troubleshooting](https://github.com/OpenDCAI/gugu-supabase/blob/dev/docs/self-hosting-free-plan.md).
+For more cases, see [Free plan limits and troubleshooting](https://github.com/GUYI-AI/gugu-backend/blob/dev/docs/self-hosting-free-plan.md).
