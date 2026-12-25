@@ -20,13 +20,13 @@
 
 | 页面 | 用户问题 | 代码查证入口（OpenDCAI/gugu dev 837d8ec，仓库相对路径） |
 |---|---|---|
-| interface | 最左栏有哪些入口、各去哪里 | apps/desktop/src/components/Sidebar.tsx（Sidebar、AssistantRailTop、AppsOnRail、DockItem、HelpOnRail）；apps/desktop/src/i18n/locales/zh-CN/main.ts、en-US/main.ts（shell.messages / contacts / library / apps / settings、appOpen / appOpenInWindow / appUnpin / appQuit）；zh-CN/assistant.ts railEntry |
+| interface | 最左栏有哪些入口、各去哪里 | apps/desktop/src/components/Sidebar.tsx（Sidebar、AppsOnRail、DockItem、HelpOnRail）；apps/desktop/src/i18n/locales/zh-CN/main.ts、en-US/main.ts（shell.messages / contacts / library / apps / settings、appOpen / appOpenInWindow / appUnpin / appQuit） |
 | interface | 项目和对话去哪了、怎么合在一起 | apps/desktop/src/session/renderer/features/sidebar/left-sidebar.tsx；sidebar-list-switch.tsx；sidebar-chats-section.tsx；sidebar-sessions-section.tsx；apps/desktop/src/session/renderer/localization/messages.ts（sidebar.projects / chats / listLayout / listMerged / listSplit / newTask / sessionHistory / scheduled / pinned / tasks / addProject / newGroupChat / addContact） |
 | interface | 怎么快速搜索、切到命令 | apps/desktop/src/session/renderer/features/sidebar/sidebar-search-trigger.tsx；apps/desktop/src/session/shared/commands.ts（app.quickSwitcher Mod+O、app.commandPalette）；apps/desktop/src/session/renderer/lib/components/app-keyboard-shortcuts.tsx；messages.ts palette.prefixHint |
 | interface | ⌘1 / ⌘2 快捷键 | apps/desktop/src/layouts/MainLayout.tsx（metaKey 1/2 handler） |
 | interface | 在哪新建 Agent | apps/desktop/src/components/WindowTitleBar.tsx（文件 → 新建 Agent）；apps/desktop/src/lib/window-chrome.ts hasWindowTitlebarRow（仅 Windows）；apps/desktop/src/components/contacts/ContactsCreateAgentButton.tsx；zh-CN/messaging.ts memberList.createAgent |
 | interface | 群聊顶部按钮 | apps/desktop/src/components/chat/ChatHeaderActions.tsx；chatFolderName.ts；PinnedTopicTabs.tsx；GroupTopicsMenuItem.tsx；zh-CN/messaging.ts header.*、topic.pins |
-| interface | 手机布局、我的、助理入口 | apps/desktop/src/layouts/MainLayout.tsx（MOBILE_TABS、PhoneAssistantRow、PhoneMeButton）；apps/desktop/src/mobile/PhoneMeButton.tsx；apps/desktop/src/mobile/assistant/PhoneAssistantRow.tsx；apps/desktop/src/mobile/assistant/MobileAssistantApp.tsx |
+| interface | 手机布局、我的 | apps/desktop/src/layouts/MainLayout.tsx（MOBILE_TABS、PhoneMeButton）；apps/desktop/src/mobile/PhoneMeButton.tsx |
 | interface、quickstart | 导览怎么看、怎么重看 | apps/desktop/src/lib/productTour.ts；apps/desktop/src/components/productTour/tourTargets.ts；apps/desktop/src/components/firstRun/FirstRunGate.tsx（tourChoice）；zh-CN/productTour.ts help.*；zh-CN/main.ts firstRun.tourChoice* |
 | quickstart、interface | 示例项目是什么 | apps/desktop/src/session/renderer/features/sidebar/sample-project-row.tsx；features/sample-project/use-sample-project.ts；localization/messages-projects.ts projects.sample.* |
 | quickstart、tasks | 新建任务从哪开始、设备和项目怎么选 | apps/desktop/src/session/renderer/features/sessions/new-session-page.tsx；composer-context-tray.tsx；localization/messages-session-workflows.ts（task.newTask、task.deviceLocal、task.projectNone）；zh-CN/main.ts firstRun.harnessTitle |
@@ -35,7 +35,6 @@
 | tasks、research | Fork、侧边聊天的位置和条件 | apps/desktop/src/session/renderer/features/sidebar/sidebar-session-item.tsx（sidebar.forkSession 右键菜单）；features/sessions/tab-bar-actions.tsx（workspace.sideTask、sideTaskUnavailable） |
 | tasks | 归档后从哪恢复 | localization/messages.ts sidebar.sessionHistory；messages-session-workflows.ts sessionHistory.restore；features/session-history/session-history-view.tsx |
 | tasks | 并排页签菜单、App 退出 | localization/messages.ts tabs.splitRight / splitDown / separatePair；components/Sidebar.tsx DockItem（拖动只排序） |
-| assistant、guides/assistant-follow-up | 助理面板各页签、手机怎么进 | zh-CN/assistant.ts nav.*、routines.title；features/assistant/assistant-view.tsx；mobile/assistant/MobileAssistantApp.tsx；layouts/MainLayout.tsx PhoneAssistantRow |
 | schedules | 定时在哪看、怎么改、错过了怎么办 | left-sidebar.tsx（已安排 → automations）；features/automations/automations-view.tsx、components/AutomationsHeader.tsx、AutomationDetailView.tsx；features/sessions/session-schedule-chip.tsx；features/sidebar/sidebar-schedule-badge.tsx；localization/messages-session-schedules.ts；zh-CN/agents.ts settings.nav.tasks、tasks.*；components/agentsettings/AgentSettingsModal.tsx |
 | examples | 话题短片链接到哪 | 指向 /topics（话题页由另一位作者维护） |
 
@@ -44,7 +43,7 @@
 | 页面 | 用户问题 | 代码查证入口（OpenDCAI/gugu dev 837d8ec） |
 |---|---|---|
 | agents | 怎么新建一位 Agent | apps/desktop/src/components/ChatListPanel.tsx（chatList.createAgent，仅桌面）；components/contacts/ContactsCreateAgentButton.tsx、ContactsDeviceSections.tsx、ContactsSectionState.tsx（panel.createAgent）；components/WindowTitleBar.tsx:120 与 lib/window-chrome.ts hasWindowTitlebarRow（仅 Windows）；components/chat/GroupMemberPanelControls.tsx:162（group.memberList.createAgent） |
-| agents | Agent 设置有哪些页、怎么暂停 | components/agentsettings/AgentSettingsModal.tsx（形象仅个人助理；无「设置」页签）；components/agentsettings/AgentPauseRow.tsx；i18n zh-CN/agents.ts settings.nav、settings.profile.pause |
+| agents | Agent 设置有哪些页、怎么暂停 | components/agentsettings/AgentSettingsModal.tsx（无「设置」页签）；components/agentsettings/AgentPauseRow.tsx；i18n zh-CN/agents.ts settings.nav、settings.profile.pause |
 | apps | 怎么在群里打开、固定 App | components/chat/ChatHeaderActions.tsx:99；components/chat/GroupAppsPicker.tsx（header.personalPins）；components/appSlot/ChatTabHosts.tsx ChatPlusMenu（header.openInGroup） |
 | apps | 左栏 App 右键菜单 | components/Sidebar.tsx:236-247（shell.appOpenInWindow / appUnpin / appQuit） |
 | apps | 远程 server 能否用 Browser Use | apps/desktop/electron/capability-bundle.ts browserUseOf |
@@ -71,7 +70,7 @@
 | devices | What happens when a server is out of date? | settings.ts devices.link.{updating,waitingIdle,updateNow,updateNowConfirm,reinstall} |
 | devices, integrations | What can tasks on this computer use, and how do I pause it? | settings.ts devices.deviceActions.*; apps/desktop/src/components/settings/DevicesSection.tsx; apps/desktop/src/components/settings/DeviceActionsPage.tsx; apps/desktop/electron/device-actions/families/*.ts (platforms per group); computer-control-window.ts |
 | devices, mobile | Can my Android phone run tasks? | commit 067c2c899; apps/mobile/runtime/README.md; settings.ts devices.kind.phone, devices.connectMore.steps.android3, devices.phoneActions.localAgentOnly |
-| mobile | Where are messages, projects and Me on the phone? | packages/core/src/shared/enums/sidebarTabModels.ts MOBILE_TABS; apps/desktop/src/layouts/MainLayout.tsx (PhoneAssistantRow, PhoneMeButton); apps/desktop/src/mobile/PhoneMeButton.tsx; apps/desktop/src/mobile/partners/PhonePartnersPage.tsx; zh-CN/main.ts shell.{messagesMobile,partnersMobile}, partners.projects |
+| mobile | Where are messages, projects and Me on the phone? | packages/core/src/shared/enums/sidebarTabModels.ts MOBILE_TABS; apps/desktop/src/layouts/MainLayout.tsx (PhoneMeButton); apps/desktop/src/mobile/PhoneMeButton.tsx; apps/desktop/src/mobile/partners/PhonePartnersPage.tsx; zh-CN/main.ts shell.{messagesMobile,partnersMobile}, partners.projects |
 | mobile | How do I enable phone tasks and Skills? | apps/desktop/src/mobile/local-agent/PhoneAgentHostControl.tsx; PhoneTaskSkillsButton.tsx; apps/desktop/src/mobile/agent-watch/task-flow-catalog.ts; CreateOptionsPill.tsx; PhoneHostSetupEntry.tsx |
 | mobile, integrations | Which phone data can tasks read? | apps/desktop/src/mobile/phone-device/PhoneDeviceActionsPage.tsx; PhonePermissionsList.tsx; phonePermissionRows.ts; settings.ts devices.phoneActions.groupDescription |
 | mobile | What can I open from a task on the phone? | zh-CN/main.ts agentWatch.output.*, agentWatch.offline.*; packages/session-core/src/session-record/contract.ts OPENED_FILE_MAX_BYTES |
@@ -128,7 +127,6 @@
 | App 挪动是否重建、哪些页面每任务独立：apps | behavior/tab-extensions.md | features/extensions/extension-view-store.ts 的 app / chat / session page identity |
 | App 更新是否恢复已撤权限：apps | behavior/tab-extensions.md 的装与卸、自动更新段 | 扩展安装授权、升级及 permissions 数据路径；发布前按目标 App 实测 |
 | 切换订阅为何不改变旧会话：models | behavior/subscriptions.md | 设置订阅连接与会话配置各自的连接绑定 |
-| 助理派任务、问题卡如何答：assistant、guides/assistant-follow-up | behavior/assistant-app.md | features/assistant；agent-question-store.ts；右侧任务聊天与提问流程 |
 | Android 分享后是否直接发送：chat | behavior/share-with-apps.md | 原生分享接收与聊天草稿流程 |
 | 系统权限、App 授权与服务账号怎么区分：integrations | behavior/system-permissions.md；behavior/integrations.md；behavior/tab-extensions.md | 设置权限、资源库集成与 App 管理各自入口 |
 

@@ -10,7 +10,6 @@ English pages live under `en/` and mirror the Chinese pages one to one. Interfac
 | 项目 | project / **Projects** | 设置 → 项目 is labeled **Tasks** in the client |
 | 未选择项目 | **No project selected** | |
 | 使用现有文件夹 | **Use an existing folder** | |
-| 个人助理 / 助理 | personal assistant / assistant | Client says "the assistant" |
 | 开通我的咕咕 | **Set up my Gugu** | |
 | 动态 | **Activity** | Assistant tab |
 | 记忆 | **Memory** | |
