@@ -19,8 +19,8 @@ npx mint@4.2.1072 broken-links
 ## 内容
 
 - 开始：`index`、`quickstart`、`concepts`、`interface`。
-- 照着做：`guides/research`、`guides/assistant-follow-up`、`examples`。
-- 任务与项目：`tasks`、`projects`、`schedules`、`assistant`。
+- 照着做：`guides/research`、`examples`。
+- 任务与项目：`tasks`、`projects`、`schedules`。
 - Agent：`agents`。
 - 一起协作：`chat`、`groups`、`topics`、`folder`、`contacts`。
 - 使用 App：`apps`。
