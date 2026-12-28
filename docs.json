@@ -72,6 +72,13 @@
             ]
           },
           {
+            "group": "团队版",
+            "pages": [
+              "teams",
+              "team-admin"
+            ]
+          },
+          {
             "group": "使用 App",
             "pages": [
               "apps"
@@ -167,6 +174,13 @@
               "en/topics",
               "en/folder",
               "en/contacts"
+            ]
+          },
+          {
+            "group": "Teams",
+            "pages": [
+              "en/teams",
+              "en/team-admin"
             ]
           },
           {

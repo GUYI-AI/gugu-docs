@@ -179,3 +179,12 @@ PR #2 的有效结构并入 extensions 和 extension-api：外置脚本、完整
 ## 英文版（en/）
 
 `en/` 逐页对照中文正文（35 篇），`docs.json` 用 `navigation.languages`：中文 `zh` 为默认、地址不变，英文页在 `/en/...`。中文页改动后同步改对应英文页。界面名称取客户端英文文案（`i18n/locales/en-US/` 与 `localization/`），术语见 [glossary-en.md](glossary-en.md)。截图与视频沿用中文素材，英文页注明界面为中文。英文稿上线前由 owner 或 shuxue 审阅。
+
+## 团队版（2026-12-28，正式版 0.3.34）
+
+界面文案来自团队版代码，建团队、三种邀请、加入页、审批、首次登录前显示「待加入」、角色对照和加入设置在正式环境用和 0.3.34 同源的 Linux 桌面客户端走过。驳回申请、停用与恢复、换角色、转让超管、自部署这几段是代码核对，本次没有实操。
+
+| 页面 | 用户问题 | 查证入口 |
+|---|---|---|
+| teams | 怎么建团队、加入团队、换电脑登录 | 团队版界面文案（teamSignIn、joinByCode、verifyCreate）；官网加入页 /team/join |
+| team-admin | 怎么加成员、批加入申请、分角色、停用 | 团队版界面：成员、审批、角色三页（TeamJoinDialog、TeamApprovals、rolesCatalog、TeamMembers） |
