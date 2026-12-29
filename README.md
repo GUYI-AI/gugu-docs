@@ -20,8 +20,7 @@ npx mint@4.2.1072 broken-links
 
 - 开始：`index`、`quickstart`、`concepts`、`interface`。
 - 照着做：`guides/research`、`examples`。
-- 任务与项目：`tasks`、`projects`、`schedules`。
-- Agent：`agents`。
+- 智能体与文件夹：`agents`、`tasks`、`projects`、`schedules`。
 - 一起协作：`chat`、`groups`、`topics`、`folder`、`contacts`。
 - 使用 App：`apps`。
 - 贡献 App：`apps/contribute`、`extensions`、`apps/manifest`、`extension-api`、`apps/development`、`apps/publishing`、`apps/policies`、`apps/maintenance`。

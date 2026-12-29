@@ -1,6 +1,6 @@
 ---
 title: "App API overview"
-description: "window.gugu by feature: page context, handing things to people and Agents, shared files, Agents and programs, and the in-product guides."
+description: "window.gugu by feature: page context, handing things to people and agents, shared files, agents and programs, and the in-product guides."
 ---
 
 Pages call gugu through `window.gugu`. Read the context first, then call what you need. Do not write `const gugu = window.gugu` at the top level of a script: it clashes with the platform's global name and the whole script stops running.
@@ -13,7 +13,7 @@ window.gugu.getContext().then((context) => {
 });
 ```
 
-This page lists methods, the permissions they need and their minimum API version. Full signatures and return values are in the in-product App guides. Ask an Agent in gugu to read them topic by topic with `guide_read`; the topics are listed at the end. Manifest fields are in the [Manifest reference](/en/apps/manifest).
+This page lists methods, the permissions they need and their minimum API version. Full signatures and return values are in the in-product App guides. Ask an agent in gugu to read them topic by topic with `guide_read`; the topics are listed at the end. Manifest fields are in the [Manifest reference](/en/apps/manifest).
 
 ## Each host has its own methods
 
@@ -22,7 +22,7 @@ One App may run in a desktop page, a phone page, a background page or a tools pr
 | Host | Main differences |
 | --- | --- |
 | Desktop page | The fullest set: tabs, gestures, file pickers |
-| Phone page | No background page, `notify`, local programs or working copies; can reach Agents on the person's computers |
+| Phone page | No background page, `notify`, local programs or working copies; can reach agents on the person's computers |
 | Background page | No tab or gesture: no `setTabTitle`, `clipboard` or file picker; `dispatch` must name `to` |
 | Tools program | Most page methods, none that need a gesture; `linkTo` only generates links |
 
@@ -30,14 +30,14 @@ Any call can fail because a permission was revoked, the device went offline or a
 
 ## Page context
 
-`getContext()` returns `apiVersion`, `tabId`, `chat`, `session`, `file`, `modal`, `operator`, `locale`, `themeMode`, `capabilities` and `layout`. Optional fields depend on where the page is open.
+`getContext()` returns `apiVersion`, `tabId`, `chat`, `workspace`, `file`, `modal`, `operator`, `locale`, `themeMode`, `capabilities` and `layout`. Optional fields depend on where the page is open.
 
 | Field | When present |
 | --- | --- |
-| `chat` | A group or private chat side panel: `id`, `name`, `kind`, `groupId`, `members` |
-| `session` | A task page: `id`, `agentId`, `projectId`; `root` with file permissions; `deviceId`, `deviceLabel` when on another computer |
+| `chat` | A group or private chat side panel: `id`, `name`, `kind`, `groupId`. With `apiVersion` 26 or lower also `members`; later versions read them with `chats.members` (needs `chat:read`) |
+| `workspace` | An agent's page, or a page opened for a file in a group's mounted folder: `id`, plus `sessionId`, `agentId`, `chatId`; `root` with file permissions; `deviceId`, `deviceLabel` when on another computer |
 | `file` | A page opened for a file; pass it to `files.open` |
-| `operator` | Whether a person (`{ kind: 'person' }`) or an Agent works the page |
+| `operator` | Whether a person (`{ kind: 'person' }`) or an agent works the page |
 | `capabilities` | Permissions in effect now, after any revocation |
 | `layout` | Display and size; `visible` says whether this page is on screen |
 
@@ -52,16 +52,16 @@ Any call can fail because a permission was revoked, the device went offline or a
 | `modal.open` / `modal.close` | Opens your own bundle HTML in gugu's dialog and returns its result; null when cancelled | API 11 |
 | `sendToBackground` / `onBackgroundMessage` | Page to background page and back | Free |
 | `broadcastToViews` / `onViewMessage` | Background page broadcasts to pages | Free |
-| `linkTo` | Generates a link to a chat, file, task, project or App | API 13 |
+| `linkTo` | Generates a link to a chat, file, agent conversation or App | API 13 |
 | `openLink` | Opens such a link; in a page it needs a click or key | API 13 |
 | `onLink` | Receives a link to your App | Free |
-| `showMessage` / `showSession` | Jumps to a message or task after a click | Click or key |
+| `showMessage` / `showSession` | Jumps to a message or an agent's conversation after a click | Click or key |
 | `clipboard.writeText` | Copies text | Click or key |
 | `notify` / `onNotificationClicked` | System notifications and their clicks | `notifications` |
 
 Pages cannot use `alert`, `confirm` or `prompt`; use `gugu.modal`. Subscriptions return an unsubscribe function. Release them when the page goes away.
 
-## Handing something to a person or an Agent
+## Handing something to a person or an agent
 
 From API 15, `gugu.dispatch(text, options)` is the one way to hand something over.
 
@@ -69,9 +69,9 @@ From API 15, `gugu.dispatch(text, options)` is the one way to hand something ove
 | --- | --- | --- |
 | No `to`, from a click | gugu shows its send sheet; the person can edit the text and pick the recipient; pressing send is their consent | No permission |
 | `to: { chat, member }` | A private message to one member in the person's name; `visible: true` shows it to the chat | `chat:relay` |
-| `to: { agent }` | Contacts an Agent | `agents:control` family |
-| `to: { new: true }` with `spawn` | Starts a new Agent task; `spawn.device` to pick a computer needs API 17 | `agents:control` family |
-| `draft: true` | Only fills a chat's or Agent's input box; the person decides whether to send | As above |
+| `to: { agent }` | Contacts an agent | `agents:control` family |
+| `to: { new: true }` with `spawn` | Starts a new agent; `spawn.chat` is required (the id of the group it joins, or `'not_in_any_chat'`); `spawn.device` to pick a computer needs API 17 | `agents:control` family |
+| `draft: true` | Only fills a chat's or agent's input box; the person decides whether to send | As above |
 
 You can attach `refs` (links to places in files) and `images`. Failures carry the codes `not-found`, `failed`, `denied`, `rate-limited` (30 a minute per chat) or `invalid`.
 
@@ -85,7 +85,7 @@ You can attach `refs` (links to places in files) and `images`. Failures carry th
 | `messageAgent(...)` | `dispatch(text, { to: { agent } })` |
 | `spawnAgent(...)` | `dispatch(prompt, { to: { new: true }, spawn })` |
 
-After migrating, raise `apiVersion` to 15 or higher.
+After migrating, raise `apiVersion` to 25 or higher (the lowest 0.3.35 accepts).
 </Note>
 
 ## Files and live editing
@@ -100,12 +100,12 @@ Open every file with `gugu.files`. Do not keep a second copy of a group's data.
 | `files.mkdir` / `move` | Folders and moves in a group folder | `files:write` |
 | `files.upload` / `download` | Upload and download; opening a picker needs a click | `upload` needs `files:write`; several downloads at once need API 20 |
 | `files.openWith` | Opens with the App the person chose or that claims the file | Click or key |
-| `files.replace` / `versions` / `readVersion` | New versions and history of binary files | By file access |
+| `files.replace` / `copy` | Replaces the content of the same file; makes a writable copy | `replace` by file access; `copy` needs `files:write` |
 | `files.onChanged` | Changes to a file list | `files:read` |
 | `files.keep` | Keep a chat file's cloud copy for a while or for good | `files:write`, API 19; several files need API 20 |
 | `files.viewPreferences` | Whether the chat folder shows App data files | `files:read`, API 18 |
 
-From API 18, an App's internal state files can be created with `files.create(..., { appData: true })` or marked with `files.open(ref, { appData: true })`. The folder view hides them by default; APIs, Agents and links still reach them. Do not mark the person's own documents.
+From API 18, an App's internal state files can be created with `files.create(..., { appData: true })` or marked with `files.open(ref, { appData: true })`. The folder view hides them by default; APIs, agents and links still reach them. Do not mark the person's own documents.
 
 A text handle offers `text`, `edit`, `insert`, `delete`, `onChange`, `snapshot` and `applyFrom`. Bind an input or editor with `gugu.bind.text` so several people typing at once keep their letters. For CodeMirror, use the library from `gugu.codemirror()` and bind it with `gugu.bind.codemirror`.
 
@@ -117,20 +117,20 @@ Show connection, save and refusal states with `f.status`, `f.saved`, `f.onStatus
 
 | Method | What it does | Condition |
 | --- | --- | --- |
-| `getAppState` / `onAppStateChanged` | Window focus, current task, each pane's tab | Free; some fields need the matching permission |
-| `listAgents` / `onAgentsChanged` | Visible Agents and their status | `agents:read` family |
+| `getAppState` / `onAppStateChanged` | Window focus, the agent conversation on screen, each pane's tab | Free; some fields need the matching permission |
+| `listAgents` / `onAgentsChanged` | Visible agents and their status | `agents:read` family |
 | `readAgentHistory(agentId, before)` | Conversation pages; the start is reached when `nextCursor` is null | `agents:history` family, this computer only |
-| `stopAgent` | Stops an Agent on this computer; work already done stays done | `agents:control` family |
+| `stopAgent` | Stops an agent on this computer; work already done stays done | `agents:control` family |
 | `sessions.index` / `sessions.read` | External command-line sessions: list, conversation and loaded context | `agents:history:all`, API 17 |
 | `callProgram` / `onProgramNotification` | Call your own program and hear its notifications; the `device` option needs API 17 | While `agents:tools` is granted |
 | `readData` / `writeData` / `listData` | The App's private data folder, up to 8 MB per file; removed on uninstall | Free |
-| `projection.mount` | Shows a picture your program publishes in a task page and passes input back | `agents:tools`, API 22, desktop |
+| `projection.mount` | Shows a picture your program publishes in an agent's page and passes input back | `agents:tools`, API 22, desktop |
 
-Live counters that cannot be read in `listAgents` are `null`, never zero. An empty page from `readAgentHistory` may still carry a `nextCursor`; keep paging. Starting and contacting Agents spends the person's quota, so do not wake them in a loop.
+Live counters that cannot be read in `listAgents` are `null`, never zero. An empty page from `readAgentHistory` may still carry a `nextCursor`; keep paging. Starting and contacting agents spends the person's quota, so do not wake them in a loop.
 
-There are two ways to give Agents tools: each export of `tools.js` is one tool, or the manifest declares a local program. Agents see the tool as `<App id>__<tool>`. Programs run with the person's local rights; the page sandbox does not apply to them. From API 21, a tool's `run` receives an abort `signal`; pass it to long-running work.
+There are two ways to give agents tools: each export of `tools.js` is one tool, or the manifest declares a local program. Agents see the tool as `<App id>__<tool>`. The page sandbox does not apply to programs. Programs in command form run with the person's local rights. From `apiVersion` 29, a `tools.js` module runs confined: it can write only to the App's own data folder and reach only the network hosts the manifest declares. From API 21, a tool's `run` receives an abort `signal`; pass it to long-running work.
 
-From API 22, a tools program can publish a local picture with `gugu.projection.create(driver)` (PNG, JPEG or WebP, at most 512 KiB decoded per picture), and a task page of the same App shows it and passes input back with `gugu.projection.mount`. Pictures travel only on this computer.
+From API 22, a tools program can publish a local picture with `gugu.projection.create(driver)` (PNG, JPEG or WebP, at most 512 KiB decoded per picture), and a page of the same App in an agent shows it and passes input back with `gugu.projection.mount`. Pictures travel only on this computer.
 
 ## Chats
 
@@ -140,16 +140,39 @@ From API 22, a tools program can publish a local picture with `gugu.projection.c
 
 | `guide_read` topic | Covers |
 | --- | --- |
-| `apps` | Getting started, manifest, sandbox, workflow |
-| `apps-ui` | Page look, built-in elements, what the market card shows |
-| `apps-page` | The `window.gugu` page API, host differences, `dispatch`, links, notifications |
-| `apps-agents` | App state; seeing and driving Agents |
-| `apps-sessions` | External command-line session history and context (API 17) |
-| `apps-settings` | Tool Apps, settings page, `platforms`, standing instructions |
-| `apps-programs` | `tools.js`, local programs, skills, `callProgram`, private data |
-| `apps-projection` | Local picture and input resources (API 22) |
-| `apps-files` | Shared files, App data files, error codes |
-| `apps-editors` | Editors on a text box, editable region or CodeMirror |
-| `apps-together` | Several people at once: presence, game loops, where secrets go |
-| `apps-messages` | Chats, members, message search |
-| `apps-fork` | Changing an existing App: forks, switching variants, merging upstream updates, contributing back |
+| `apps` | Getting started, manifest, sandbox |
+| `apps/ui` | Page look and layout |
+| `apps/ui/components` | Built-in elements |
+| `apps/ui/markdown` | Markdown rendering |
+| `apps/ui/menus` | Menus, dialogs, toasts, clipboard, Back |
+| `apps/ui/settings` | Settings, prompts, Apps without a page |
+| `apps/ui/tab` | Tab title and badge, links, background page |
+| `apps/ui/widgets` | Cards in messages |
+| `apps/agents` | Tools and skills for agents |
+| `apps/agents/binding` | One conversation the person chose for the App |
+| `apps/agents/follow` | Agents that follow a change in the App |
+| `apps/agents/hand-over` | `dispatch`: handing something to a person or an agent |
+| `apps/agents/history` | What agents said |
+| `apps/agents/notify` | System notifications |
+| `apps/agents/see` | Seeing, starting and stopping agents |
+| `apps/computer` | The person's computers and calling your program |
+| `apps/computer/browser-page` | Driving a web page for an agent |
+| `apps/computer/programs` | Programs in other languages and what they may do |
+| `apps/computer/screen` | A local picture and input into it |
+| `apps/computer/surfaces` | Small floating windows |
+| `apps/data` | Opening a chat's files |
+| `apps/data/cloud` | The App's own cloud data |
+| `apps/data/credentials` | Calling a website with a saved credential |
+| `apps/data/folder` | List, search, make, move and delete files |
+| `apps/data/live` | JSON several people change at once |
+| `apps/data/messages` | Chats, members, message search |
+| `apps/data/own` | Private App data that is not shared |
+| `apps/data/rules` | A chat folder's rules |
+| `apps/data/text` | Text several people type in, and editors |
+| `apps/data/transfer` | Upload, download, forward, open elsewhere |
+| `apps/data/working-copy` | An agent's working copy and mounted folders |
+| `apps/publish` | Permissions |
+| `apps/publish/check` | Checking your App |
+| `apps/publish/fork` | Changing an App someone else wrote |
+| `apps/publish/market` | Putting an App on the market |
+| `apps/publish/share` | Installing and putting it into a chat |

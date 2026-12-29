@@ -40,7 +40,7 @@ Add `yanked` to that version's row:
 | Action | Registry change | What people see |
 | --- | --- | --- |
 | End maintenance | `deprecated` set to `{ "note": "...", "replacedBy": "<another App's id>" }`, or `replacedBy: null` with no replacement | **No longer maintained**, with a suggestion to use the replacement if there is one; nothing is uninstalled or migrated automatically |
-| Unlist | `unlisted` set to `true` | Gone from the market list; installed copies keep working, and their row says "No longer in the market. No further updates." |
+| Unlist | `unlisted` set to `true` | Gone from the market list; installed copies keep working, and their row in **Installed** says "No longer in the market. No further updates." |
 
 Unlisting keeps the registry file and all published versions; `apps/<id>.json` cannot be deleted. Test Apps should be set to `unlisted` once testing ends, so that every listed App is meant for people to use.
 

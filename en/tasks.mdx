@@ -1,57 +1,57 @@
 ---
-title: "Task workspace"
-description: "Give instructions in a task, watch the process, open files, and keep revising."
+title: "Agent workspace"
+description: "Ask, follow the work, open files and keep revising in one agent's chat."
 ---
 
-The task workspace is for work that needs doing. Each task is run by one Agent. The chat, files, terminal and web pages can share one screen.
+An agent suits work that needs hands. Each agent has its own chat, and the conversation can sit on one screen with files and web pages.
 
-<Note>The video on this page shows the Chinese interface.</Note>
+## Create and continue
 
-## Start and continue
+Click **New agent** at the top of the sidebar. Pick a folder, an engine and a model, then send your first request.
 
-On desktop, click **Messages** on the left rail, then **New task** on the **Projects** tab. Choose the engine, model and device, and send it with your first request. For a one-off task you can leave **No project selected**; it is listed in the sidebar's **Tasks** section. To work on existing material, click **+** on a project row to start a task in that [project](/en/projects), or start from a specific folder in the project.
+> Organize these experiment results into a table and mark what is missing. Do not change the raw data; save the result as a separate Markdown file.
 
-> Turn these experiment results into a table and mark missing items. Don't modify the raw data yet. Save the result separately as Markdown.
+The agent shows up in the **Messages** list. Open it to add requirements. You can also press ⌘O (Ctrl+O on Windows and Linux) and search its name. A new agent starts working as soon as you send the first message; a copied agent inherits the context and waits for a new request from you.
 
-To add to an existing task, go back to it in the sidebar and send more requests. You can also press ⌘O (Ctrl+O on Windows and Linux) and search for the task name. A new task starts working as soon as you send the first message. A forked task inherits the context and continues only after you give it a new request.
+## Follow the work and open results
 
-## Watch the process, open the results
+Thinking and consecutive tool calls fold into one summary line; click it to see each step. File links open at the right place, and files that support preview show the finished result.
 
-Reasoning and tool use are collapsed into a one-line summary. Click it to see each step. File links open at the relevant location. Supported files can be previewed beside the chat.
+While the agent works you can add the next message. Queued messages appear near the input box, where you can edit, delete or rearrange them with the actions offered.
 
-While the Agent is working, you can add your next message. Queued messages appear near the input box. Edit, delete or reorder them with the actions the interface offers.
+## Revise, copy and side chat
 
-## Revise requests, fork, and side chats
-
-| Action | When to use it, and what happens |
+| Action | When to use it and what happens |
 |---|---|
-| Send in the original task | Continue or add requirements, keeping the current context |
-| Edit an earlier request | Click **Edit message** under a supported message and send again. The conversation goes back to just before that message, and later messages leave the active context. Files and external actions are not undone |
-| Right-click a task in the sidebar → **Fork task** | Keep the original approach and try another path. The fork inherits the context, and each task continues independently; they may still share a working directory |
-| **+** on the tab bar → **Side chat** | Branch off briefly to look something up. It branches from the current context and disappears when you quit the app. It needs a project on this computer and an engine that supports forking |
+| Keep sending in the same chat | Continue and add requirements; the context is kept |
+| Edit an earlier request | Choose **Edit and resend** in the menu of a message that supports it. The chat goes back to before that message and what came after leaves the context; files and outside actions are not undone |
+| Agent's right-click menu **More** → **Fork agent** | Keep the original line of thought and try another. Both continue separately from the inherited context, possibly in the same folder. Offered when the engine supports it |
+| **+** in the side pane → **Side chat** | Step aside to look into one thing. It branches from the current context and is gone when the app quits. Needs a folder on this computer and an engine that supports copying |
 
-Message editing is available only when the current Agent and its history support it. It may be unavailable while the Agent is working or messages are queued. Save any result you need to keep first. Forking the context does not copy a running terminal.
+Editing is offered only when the agent and history support it, and may be unavailable while it is working or has queued messages. Save a result you want to keep first; copying context does not copy running terminals.
 
-## Files beside the chat
+## Put files next to the chat
 
-<video controls playsInline preload="none" poster="/videos/split.jpg" aria-label="Demo: viewing a file side by side with the task chat" style={{width: '100%', borderRadius: '12px'}}>
+<video controls playsInline preload="none" poster="/videos/split.jpg" aria-label="Scenario on an older interface: a file and a chat side by side" style={{width: '100%', borderRadius: '12px'}}>
   <source src="/videos/split.mp4" type="video/mp4" />
 </video>
 
-*Interface demo animation: open the result beside the task, then keep asking for changes. The video has no sound.*
+*Interface animation (older interface): open a result beside the chat and keep asking for changes. The video has no sound.*
 
-Click **+** to add a file, terminal, browser or an App you have turned on. To view two pages at once, choose **Split right** or **Split down** in the tab menu, or drag a tab to the edge of the content area.
+Click **Show tabs** at the top right to open the side pane, then **+** to add files, a web page or an enabled App. For a terminal, first turn on **Allow starting agents in terminal (TUI) mode** under **Settings → General**. To see two pages at once, choose **Split right** in the tab menu, or drag a tab to the edge of the content area.
 
-Side-by-side view within a task always shows two pages. When you open another page, the chat stays and the new page replaces the other side. **Separate views** between the tabs ends the side-by-side view, and it will not split automatically again. If you only close one of the pages, it can still split automatically next time.
+A split always shows two pages. When you open a third, the chat stays and the new page replaces the other side. **Separate views** between the tabs ends the split and it will not split by itself again; closing just one page leaves automatic splitting on.
 
-## Several workspaces on one screen
+## See several conversations at once
 
-Drag another task from the sidebar to the edge of the main area to create a separate workspace. Each block has its own task, and you view and operate them separately. Drag the divider to give your current work enough room.
+In a group, drag an agent from **My agents** to the right edge and let go: its chat opens beside the group. Drag the divider to give your current work enough room.
 
-A layout made of several tasks is kept as a group, so you can switch to another task and come back. The two-page view inside a task is still managed by its own tab bar, separately from the independent workspaces. Closing an App tab only hides the page. To end it, right-click its icon on the left rail and choose **Quit**. To turn off a capability, use [App management](/en/apps).
+Closing an App tab only hides the page. For an App pinned in the avatar menu, right-click it and choose **Quit** to end it; turning its abilities off is done in [App management](/en/apps).
 
 ## Finish and archive
 
-When done, you can archive the task. It is hidden from the list, a running Agent stops, and nothing is deleted. You can undo right after. Later, find it under **Task history** on the **Projects** tab and click **Restore** to put it back in the list.
+When you are done, choose **Archive agent** in the agent's right-click menu. It leaves the list and stops running; chat history, files and configuration are kept. The confirmation has removal from all groups and contacts ticked by default, and a restored agent then gets a new identity.
 
-To interrupt only the current turn, use **Stop**. If you want it to keep working later, keep the task.
+You can undo right after. Later you can find it in **Agent history** and click **Restore**.
+
+To stop only the current round, use stop; keep the agent if you want it to carry on.

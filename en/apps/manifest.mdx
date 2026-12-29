@@ -15,15 +15,15 @@ description: "manifest.json fields, limits, permissions, and the API version eac
 | `apiVersion` | Required | An integer supported by the target client and the market’s pinned client. See the [market submission guide](https://github.com/GUYI-AI/gugu-apps#publish-a-local-app). |
 | `platforms` | To install and publish | `["desktop"]`, `["phone"]` or both; not empty, no duplicates |
 | `engines.gugu` | To publish | Only `>=x.y.z` or `^x.y.z`: the oldest gugu version |
-| `description` | No | 1 to 280 characters; its first sentence appears in the App list Agents read |
-| `subtitle` | No | 1 to 30 characters, the line under the name in the market; needs API 8 |
-| `examples` | No | 1 to 3 things a person might say to an Agent, up to 80 characters each; clicking one on the market page starts a task with it |
+| `defaultLocale` | Yes | BCP 47 tag of the language the base text is written in, such as `zh-CN` |
+| `subtitle` | To publish | 1 to 30 characters, the line under the name in the market; needs API 8 |
+| `examples` | No | 1 to 3 things a person might say to an agent, up to 80 characters each; clicking one on the App's page starts a new agent with that sentence already in the input box |
 | `author` | No | 1 to 64 characters; shown, not verified |
 | `icon` | No | Path to a raster image in the bundle, no SVG; the market requires PNG, at most 32 KiB and 512px per side |
 | `homepage` / `repository` | No | `https://` links, up to 200 characters |
 | `license` | No | SPDX identifier or a short license name, up to 64 characters; not verified |
 | `categories` | No | 1 to 4 distinct category slugs matching `^[a-z0-9][a-z0-9-]{0,31}$` |
-| `localized` | No | Per language tag (`en`, `zh-CN`): `name`, `description`, `subtitle`, `examples`, same limits |
+| `localized` | No | Per language tag (`en`, `zh-CN`): `name`, `subtitle`, `examples`, same limits; not the `defaultLocale` language again |
 
 The market has three sections: `research` (Research), `productivity` (Productivity) and `developer` (Developer). Other slugs go under **Other**.
 
@@ -31,14 +31,14 @@ The market page description and screenshots come from the App’s `store/` direc
 
 ### Platforms
 
-`platforms` describes where the human-facing interface works. It says nothing about where Agent programs run.
+`platforms` describes where the human-facing interface works. It says nothing about where agent programs run.
 
-- Phones do not run Agent features. An App declaring `phone` may still request `agents:*` capabilities; those features work only on computers.
+- Phones do not run agent features. An App declaring `phone` may still request `agents:*` capabilities; those features work only on computers.
 - Phones do not support `notifications`. Declaring both `phone` and `notifications` is refused at publication and installation.
 - Package installs on the phone refuse gugu's settings page (`hostPage`). Tool Apps run and are configured on gugu desktop.
 - Whether the App really fits a phone screen is the author's responsibility. Installed older Apps keep running without this field.
 
-## Pages, background and Agent features
+## Pages, background and agent features
 
 | Field | Rule |
 | --- | --- |
@@ -47,21 +47,20 @@ The market page description and screenshots come from the App’s `store/` direc
 | `contributes.tabs` | 1 to 8 pages |
 | `contributes.mcpServers` | 1 to 4 programs, in the forms below |
 | `contributes.skills` | Bundle folder with one `<name>/SKILL.md` per skill |
-| `contributes.agentInstructions` | 1 to 8000 characters of standing instructions for Agents; needs at least one program and `agents:tools` |
-| `contributes.toolsListed` | Only `true`; at first install, suggests listing the tools directly to Agents (the person can switch back); needs a program |
+| `contributes.instructions` | One line of 1 to 160 characters given to agents in every session; required with programs or skills, and needs `agents:tools` |
+| `contributes.toolsListed` | Only `true`; at first install, suggests listing the tools directly to agents (the person can switch back); needs a program |
 | `settings` | 1 to 32 fields drawn by gugu as a settings page; needs API 5 |
 
 Every path must stay inside the bundle: no leading `/`, no backslashes, no `.` or `..` segments, at most 256 characters.
 
-Each `mcpServers` entry takes one of three forms:
+Each `mcpServers` entry takes one of two forms:
 
 | Form | Example | Notes |
 | --- | --- | --- |
 | JavaScript tools module | `{ "tools": "tools.js" }` | Each export is one tool; at most one per App |
 | Local program | `{ "name": "rows", "command": "node", "args": ["server.mjs"] }` | `command` is `node`, a bundle `./path` or a program name on PATH; up to 32 `args`; optional `env` |
-| Capability provided by gugu | `{ "name": "browser-use", "host": "browser-use" }` | `host` is `browser-use` or `computer-use`; needs API 5; desktop only |
 
-A program `name` matches `^[a-z][a-z0-9-]{0,31}$` and is unique within the App.
+A program `name` matches `^[a-z][a-z0-9-]{0,31}$` and is unique within the App. The old `host` form (`browser-use`, `computer-use`) is retired; declaring it runs nothing.
 
 An App without HTML pages must provide programs or skills. From API 5, tool Apps may omit `entry` and `tabs`; opening them shows gugu's settings and status page.
 
@@ -78,33 +77,33 @@ Each `settings` field has a `key` (matching `^[a-z][a-zA-Z0-9_]{0,63}$`, unique)
 | `opensFiles` | Optional `{ "session": [...], "chat": [...] }`, at least one side, 1 to 16 claims each; a suffix such as `.csv`, or a file name such as `TODO.md` or `todo-*.md` |
 | `fileIcons` | Optional; each key must be one of this page's `opensFiles` claims |
 | `chatFile` | Optional top-level file name shown when the App opens in a chat; must match this page's `opensFiles.chat`; at most one page per App; needs API 14 |
-| `sideWidth` | Optional integer from 280 to 960: the page's width in pixels beside a chat or a task's conversation; needs API 16 |
+| `sideWidth` | Optional integer from 280 to 960: the page's width in pixels beside a chat or an agent's conversation; needs API 16 |
 | `menu` / `toolbar` | Optional, up to 8 / 6 entries of `{ "id", "title" }`, `title` up to 32 characters; a click fires `onCommand` |
-| `perSession` | Optional, only `true`: one page per task; cannot combine with `opensFiles` or the settings page |
+| `perSession` | Optional, only `true`: one page per agent; cannot combine with `opensFiles` or the settings page |
 | `hostPage` | Optional, only `"settings"`: use gugu's settings page; then no `entry`, `opensFiles` or page commands |
 
 `opensFiles` offers an App as a way to open a file. The person's own choice wins. When several Apps claim the same file, the person picks.
 
 ## Permissions
 
-`permissions.capabilities` holds up to 12 entries and `permissions.network` up to 16 hostnames.
+`permissions.capabilities` holds up to 24 entries and `permissions.network` up to 16 hostnames.
 
 | Capability | Allows |
 | --- | --- |
-| `files:read` | Reading files of the person's chats and of this computer's tasks |
-| `files:read:all-machines` | The same, plus read-only access to tasks' files on other computers |
+| `files:read` | Reading files of the person's chats and of this computer's agents |
+| `files:read:all-machines` | The same, plus read-only access to agents' files on other computers |
 | `files:write` | Creating, changing and deleting files; does not include reading, so declare `files:read` too if you read |
 | `chat:relay` | Private messages to chat members in the person's name, marked as from the App |
 | `chat:read` | The person's chats, members and messages; needs API 6 |
-| `agents:read` / `:all` / `:all-machines` | See Agents this App started / all on this computer / plus other computers |
-| `agents:history` / `:all` | Read conversations of Agents this App started / of all on this computer |
-| `agents:control` / `:all` / `:all-machines` | Start, contact or stop Agents in that scope; spends the person's quota |
-| `agents:tools` | Give the App's programs, skills and standing instructions to Agents on this computer |
+| `agents:read` / `:all` / `:all-machines` | See agents this App started / all on this computer / plus other computers |
+| `agents:history` / `:all` | Read conversations of agents this App started / of all on this computer |
+| `agents:control` / `:all` / `:all-machines` | Start, contact or stop agents in that scope; spends the person's quota |
+| `agents:tools` | Give the App's programs, skills and standing instructions to agents on this computer |
 | `notifications` | System notifications; not on phones |
 
 Declare only one level per family. For example, do not declare both `agents:read` and `agents:read:all`.
 
-Declaring programs, skills or `agentInstructions` requires `agents:tools`. Declaring `agents:tools` without any of the three is also refused.
+Declaring programs or skills requires `agents:tools` and `contributes.instructions`. Declaring `agents:tools` with neither programs nor skills is also refused.
 
 `network` lists bare hostnames such as `api.example.com` or `*.example.com`, with at least two labels and no scheme, port or path. IP addresses, `localhost`, `.local` and `.internal` are refused. Pages reach these hosts over HTTPS and WSS only.
 
@@ -114,13 +113,15 @@ Declaring programs, skills or `agentInstructions` requires `agents:tools`. Decla
 
 Set `apiVersion` to what the newest API you use needs. The market uses this number to hand each client the newest version it can install. Betas with the same version number may support different APIs, so `engines.gugu` cannot replace it.
 
+gugu 0.3.35 accepts `apiVersion` 25 to 86. The table below stops at 22, and a manifest below 25 can no longer be installed. Newer APIs are described in the in-product guides.
+
 | API | Added or changed |
 | --- | --- |
-| 3 | Oldest version still supported |
+| 3 | An early version |
 | 4 | `refs` to name files; the old `about` parameter removed |
 | 5 | Tool Apps may omit HTML; gugu's settings page, `settings`; `host` programs |
 | 6 | `chat:read`, `gugu.chats`, `gugu.messages` |
-| 7 | Working-copy file links with a place in a task's chat reach `onLink` |
+| 7 | Working-copy file links with a place in an agent's chat reach `onLink` |
 | 8 | `subtitle` |
 | 10 | Sending without naming a place, the person picks (handled by `dispatch` from 15) |
 | 11 | `gugu.modal` dialogs |

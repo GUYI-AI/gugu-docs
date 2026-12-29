@@ -1,6 +1,6 @@
 ---
 title: "App API 导览"
-description: "按功能查 window.gugu：页面环境、交给别人、共享文件、Agent 与程序，以及产品内的接口指南。"
+description: "按功能查 window.gugu：页面环境、交给别人、共享文件、智能体与程序，以及产品内的接口指南。"
 ---
 
 页面通过 `window.gugu` 调用咕咕。先读环境，再调用所需能力。不要在脚本顶层写 `const gugu = window.gugu`，它与平台的全局名称冲突，整个脚本不会运行。
@@ -13,7 +13,7 @@ window.gugu.getContext().then((context) => {
 });
 ```
 
-本页列出方法、所需权限和最低 API 版本。完整签名和返回值写在产品内的 App 指南里，可请咕咕里的 Agent 用 `guide_read` 按专题阅读，专题名见文末。清单字段见 [manifest 参考](/apps/manifest)。
+本页列出方法、所需权限和最低 API 版本。完整签名和返回值写在产品内的 App 指南里，可请咕咕里的智能体用 `guide_read` 按专题阅读，专题名见文末。清单字段见 [manifest 参考](/apps/manifest)。
 
 ## 不同宿主有不同的方法
 
@@ -22,7 +22,7 @@ window.gugu.getContext().then((context) => {
 | 宿主 | 主要差别 |
 | --- | --- |
 | 桌面页面 | 方法最全，可以有页签、手势、文件选择器 |
-| 手机页面 | 没有后台页、`notify`、本机程序、本机工作区；可以联系电脑上的 Agent |
+| 手机页面 | 没有后台页、`notify`、本机程序、本机工作区；可以联系电脑上的智能体 |
 | 后台页 | 没有页签和手势：不能 `setTabTitle`、`clipboard`、文件选择器；`dispatch` 必须写明 `to` |
 | 工具程序 | 有页面的大部分方法，没有手势相关方法；`linkTo` 只生成链接，不能打开 |
 
@@ -30,14 +30,14 @@ window.gugu.getContext().then((context) => {
 
 ## 页面环境
 
-`getContext()` 返回 `apiVersion`、`tabId`、`chat`、`session`、`file`、`modal`、`operator`、`locale`、`themeMode`、`capabilities`、`layout`。可选字段取决于页面在哪里打开。
+`getContext()` 返回 `apiVersion`、`tabId`、`chat`、`workspace`、`file`、`modal`、`operator`、`locale`、`themeMode`、`capabilities`、`layout`。可选字段取决于页面在哪里打开。
 
 | 字段 | 何时出现 |
 | --- | --- |
-| `chat` | 群或私聊的侧面板：`id`、`name`、`kind`、`groupId`、`members` |
-| `session` | 任务页面：`id`、`agentId`、`projectId`；有文件权限时有 `root`；在其他电脑上时有 `deviceId`、`deviceLabel` |
+| `chat` | 群或私聊的侧面板：`id`、`name`、`kind`、`groupId`。`apiVersion` 26 及以下还有 `members`，之后用 `chats.members` 读（需要 `chat:read`） |
+| `workspace` | 智能体的页面，或为群挂载文件夹里的文件打开的页面：`id`，以及 `sessionId`、`agentId`、`chatId`；有文件权限时有 `root`；在其他电脑上时有 `deviceId`、`deviceLabel` |
 | `file` | 为某个文件打开的页面；直接传给 `files.open` |
-| `operator` | 人在操作（`{ kind: 'person' }`）还是 Agent 在操作 |
+| `operator` | 人在操作（`{ kind: 'person' }`）还是智能体在操作 |
 | `capabilities` | 当前实际有效的权限，已扣除撤销的 |
 | `layout` | 显示与大小；`visible` 表示这个页面是否在屏幕上 |
 
@@ -52,16 +52,16 @@ window.gugu.getContext().then((context) => {
 | `modal.open` / `modal.close` | 用自己包内的 HTML 打开咕咕的对话框，返回结果；取消时为 null | API 11 |
 | `sendToBackground` / `onBackgroundMessage` | 页面与自己的后台页通信 | 免费 |
 | `broadcastToViews` / `onViewMessage` | 后台页向页面广播与接收 | 免费 |
-| `linkTo` | 生成聊天、文件、任务、项目或 App 的链接 | API 13 |
+| `linkTo` | 生成聊天、文件、智能体对话或 App 的链接 | API 13 |
 | `openLink` | 打开这样的链接；页面中需要人的点击或按键 | API 13 |
 | `onLink` | 收到指向自己的链接 | 免费 |
-| `showMessage` / `showSession` | 人点击后跳到某条消息或某个任务 | 点击或按键 |
+| `showMessage` / `showSession` | 人点击后跳到某条消息或某个智能体的对话 | 点击或按键 |
 | `clipboard.writeText` | 复制文字 | 点击或按键 |
 | `notify` / `onNotificationClicked` | 系统通知及其点击 | `notifications` |
 
 页面里不能用 `alert`、`confirm`、`prompt`，改用 `gugu.modal`。订阅类方法返回取消函数，页面离开时释放。
 
-## 把东西交给人或 Agent
+## 把东西交给人或智能体
 
 API 15 起，`gugu.dispatch(text, options)` 是唯一的交付方式。
 
@@ -69,9 +69,9 @@ API 15 起，`gugu.dispatch(text, options)` 是唯一的交付方式。
 | --- | --- | --- |
 | 不写 `to`，由点击触发 | 咕咕弹出发送面板，人可以改文字、选收件人；人按下发送就是同意 | 无需权限 |
 | `to: { chat, member }` | 以使用者身份给某个成员发私下消息；`visible: true` 时全群可见 | `chat:relay` |
-| `to: { agent }` | 联系一个 Agent | `agents:control` 一类 |
-| `to: { new: true }` + `spawn` | 新建一个 Agent 任务；`spawn.device` 指定电脑需要 API 17 | `agents:control` 一类 |
-| `draft: true` | 只放进聊天或 Agent 的输入框，由人决定是否发送 | 同上 |
+| `to: { agent }` | 联系一个智能体 | `agents:control` 一类 |
+| `to: { new: true }` + `spawn` | 新建一个智能体；`spawn.chat` 必填（要加入的群的 id，或 `'not_in_any_chat'`）；`spawn.device` 指定电脑需要 API 17 | `agents:control` 一类 |
+| `draft: true` | 只放进聊天或智能体的输入框，由人决定是否发送 | 同上 |
 
 可附带 `refs`（指向文件位置的引用）和 `images`。失败时错误码为 `not-found`、`failed`、`denied`、`rate-limited`（每个聊天每分钟 30 条）或 `invalid`。
 
@@ -85,7 +85,7 @@ API 15 起，`gugu.dispatch(text, options)` 是唯一的交付方式。
 | `messageAgent(...)` | `dispatch(text, { to: { agent } })` |
 | `spawnAgent(...)` | `dispatch(prompt, { to: { new: true }, spawn })` |
 
-改完后把 `apiVersion` 升到 15 或更高。
+改完后把 `apiVersion` 升到 25 或更高（0.3.35 接受的最低版本）。
 </Note>
 
 ## 文件和协同编辑
@@ -100,12 +100,12 @@ API 15 起，`gugu.dispatch(text, options)` 是唯一的交付方式。
 | `files.mkdir` / `move` | 群文件夹的目录与移动 | `files:write` |
 | `files.upload` / `download` | 上传和下载；打开选择器需要点击 | `upload` 需 `files:write`；`download` 多个文件需 API 20 |
 | `files.openWith` | 用使用者选定或声明的 App 打开 | 点击或按键 |
-| `files.replace` / `versions` / `readVersion` | 二进制文件换新版本与历史 | 按文件权限 |
+| `files.replace` / `copy` | 替换同一个文件的内容；复制出一份可改的副本 | `replace` 按文件权限；`copy` 需 `files:write` |
 | `files.onChanged` | 文件列表变化 | `files:read` |
 | `files.keep` | 群文件的云端副本保留一段时间或一直保留 | `files:write`，API 19；多个文件需 API 20 |
 | `files.viewPreferences` | 群文件夹是否显示 App 数据文件 | `files:read`，API 18 |
 
-API 18 起，App 内部状态文件可以用 `files.create(..., { appData: true })` 创建，或用 `files.open(ref, { appData: true })` 标记。群文件夹视图默认隐藏这些文件；接口、Agent 和链接仍能访问。不要标记使用者自己的文档。
+API 18 起，App 内部状态文件可以用 `files.create(..., { appData: true })` 创建，或用 `files.open(ref, { appData: true })` 标记。群文件夹视图默认隐藏这些文件；接口、智能体和链接仍能访问。不要标记使用者自己的文档。
 
 文本句柄提供 `text`、`edit`、`insert`、`delete`、`onChange`、`snapshot`、`applyFrom`。输入框或编辑器用 `gugu.bind.text` 绑定，多人同时输入不会丢字；CodeMirror 用 `gugu.codemirror()` 提供的库，再用 `gugu.bind.codemirror`。
 
@@ -113,24 +113,24 @@ JSON 文件通过 `f.data` 按字段读写，`f.transact` 合并一次操作，`
 
 用 `f.status`、`f.saved`、`f.onStatus`、`f.onRefused` 显示连接、保存和拒绝结果，用 `f.close()` 释放。
 
-## Agent、程序和数据
+## 智能体、程序和数据
 
 | 方法 | 作用 | 条件 |
 | --- | --- | --- |
-| `getAppState` / `onAppStateChanged` | 窗口焦点、当前任务、各个窗格的标签 | 免费；部分字段需对应权限 |
-| `listAgents` / `onAgentsChanged` | 列出可见的 Agent 及状态 | `agents:read` 一类 |
+| `getAppState` / `onAppStateChanged` | 窗口焦点、正在看的智能体对话、各个窗格的标签 | 免费；部分字段需对应权限 |
+| `listAgents` / `onAgentsChanged` | 列出可见的智能体及状态 | `agents:read` 一类 |
 | `readAgentHistory(agentId, before)` | 分页读取对话记录；`nextCursor` 为 null 才到开头 | `agents:history` 一类，仅本机 |
-| `stopAgent` | 停止本机的 Agent；已完成的操作不会撤销 | `agents:control` 一类 |
+| `stopAgent` | 停止本机的智能体；已完成的操作不会撤销 | `agents:control` 一类 |
 | `sessions.index` / `sessions.read` | 读取外部命令行会话的列表、对话和加载过的上下文 | `agents:history:all`，API 17 |
 | `callProgram` / `onProgramNotification` | 调用自己的程序、接收它的通知；`device` 参数需 API 17 | `agents:tools` 有效时 |
 | `readData` / `writeData` / `listData` | App 私有数据目录，每个文件最多 8 MB；卸载时删除 | 免费 |
-| `projection.mount` | 在任务页面里显示自己程序发布的画面并接收输入 | `agents:tools`，API 22，桌面版 |
+| `projection.mount` | 在智能体的页面里显示自己程序发布的画面并接收输入 | `agents:tools`，API 22，桌面版 |
 
-`listAgents` 里不可读的实时计数是 `null`，不要当成零。`readAgentHistory` 的空页也可能还有 `nextCursor`，继续翻页。启动和联系 Agent 会消耗使用者的额度，不要循环唤醒。
+`listAgents` 里不可读的实时计数是 `null`，不要当成零。`readAgentHistory` 的空页也可能还有 `nextCursor`，继续翻页。启动和联系智能体会消耗使用者的额度，不要循环唤醒。
 
-给 Agent 提供工具有两种方式：`tools.js` 的每个导出是一个工具，或者在清单里声明本机程序。Agent 看到的工具名是 `<App id>__<工具名>`。程序以使用者的本机权限运行，页面的沙箱限制不适用于程序。API 21 起，工具的 `run` 会收到可取消信号 `signal`，请把它传给耗时操作。
+给智能体提供工具有两种方式：`tools.js` 的每个导出是一个工具，或者在清单里声明本机程序。智能体看到的工具名是 `<App id>__<工具名>`。页面的沙箱限制不适用于程序。命令形式的程序以使用者的本机权限运行；`apiVersion` 29 起的 `tools.js` 模块在受限环境里运行，只能写 App 自己的数据目录，只能联网到清单声明的主机。API 21 起，工具的 `run` 会收到可取消信号 `signal`，请把它传给耗时操作。
 
-API 22 起，工具程序可以用 `gugu.projection.create(driver)` 发布本机画面（PNG、JPEG 或 WebP，每张解码后最多 512 KiB），同一 App 的任务页面用 `gugu.projection.mount` 显示并转交输入。画面只在本机传递。
+API 22 起，工具程序可以用 `gugu.projection.create(driver)` 发布本机画面（PNG、JPEG 或 WebP，每张解码后最多 512 KiB），同一 App 在智能体里的页面用 `gugu.projection.mount` 显示并转交输入。画面只在本机传递。
 
 ## 聊天
 
@@ -140,16 +140,39 @@ API 22 起，工具程序可以用 `gugu.projection.create(driver)` 发布本机
 
 | `guide_read` 专题 | 内容 |
 | --- | --- |
-| `apps` | 起步、清单、沙箱、制作流程 |
-| `apps-ui` | 页面外观、内置组件、市场卡片上的信息 |
-| `apps-page` | `window.gugu` 页面接口、各宿主差别、`dispatch`、链接、通知 |
-| `apps-agents` | 应用状态，查看和驱动 Agent |
-| `apps-sessions` | 外部命令行会话记录和上下文（API 17） |
-| `apps-settings` | 工具类 App、配置页、`platforms`、常驻说明 |
-| `apps-programs` | `tools.js`、本机程序、技能、`callProgram`、私有数据 |
-| `apps-projection` | 本机画面与输入资源（API 22） |
-| `apps-files` | 共享文件、App 数据文件、错误码 |
-| `apps-editors` | 文本框、可编辑区域或 CodeMirror 编辑器 |
-| `apps-together` | 多人同时使用：在线状态、游戏循环、秘密信息放哪里 |
-| `apps-messages` | 聊天、成员、消息检索 |
-| `apps-fork` | 修改已有 App：派生版本、切换、合并上游更新、回馈贡献 |
+| `apps` | 起步、清单、沙箱 |
+| `apps/ui` | 页面外观和布局 |
+| `apps/ui/components` | 内置组件 |
+| `apps/ui/markdown` | Markdown 渲染 |
+| `apps/ui/menus` | 菜单、对话框、提示、剪贴板、返回 |
+| `apps/ui/settings` | 配置项、提示词、无页面的 App |
+| `apps/ui/tab` | 页签、角标、链接、后台页 |
+| `apps/ui/widgets` | 消息里的卡片 |
+| `apps/agents` | 给智能体的工具和技能 |
+| `apps/agents/binding` | 使用者为 App 选定的一个对话 |
+| `apps/agents/follow` | 让智能体跟进 App 里的变化 |
+| `apps/agents/hand-over` | `dispatch`：把东西交给人或智能体 |
+| `apps/agents/history` | 智能体对话记录 |
+| `apps/agents/notify` | 系统通知 |
+| `apps/agents/see` | 查看、启动和停止智能体 |
+| `apps/computer` | 使用者的电脑、调用自己的程序 |
+| `apps/computer/browser-page` | 为智能体操作网页 |
+| `apps/computer/programs` | 其他语言的程序、程序的权限 |
+| `apps/computer/screen` | 本机画面与输入 |
+| `apps/computer/surfaces` | 屏幕上的浮动小窗 |
+| `apps/data` | 打开聊天里的文件 |
+| `apps/data/cloud` | App 自己的云端数据 |
+| `apps/data/credentials` | 用使用者保存的凭据访问网站 |
+| `apps/data/folder` | 列出、查找、创建、移动、删除文件 |
+| `apps/data/live` | 多人同时改的 JSON |
+| `apps/data/messages` | 聊天、成员、消息检索 |
+| `apps/data/own` | 不共享的 App 私有数据 |
+| `apps/data/rules` | 聊天文件夹的规则 |
+| `apps/data/text` | 多人一起输入的文本和编辑器 |
+| `apps/data/transfer` | 上传、下载、转发、用别的 App 打开 |
+| `apps/data/working-copy` | 智能体的工作区和挂载文件夹 |
+| `apps/publish` | 权限 |
+| `apps/publish/check` | 检查 App |
+| `apps/publish/fork` | 修改别人写的 App |
+| `apps/publish/market` | 上架市场 |
+| `apps/publish/share` | 安装并放进聊天 |

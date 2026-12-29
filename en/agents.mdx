@@ -1,65 +1,68 @@
 ---
-title: "Engines and Agents"
-sidebarTitle: "Engines and Agents"
-description: "Choose an engine, model, and device for the Agent that will do the work."
+title: "Engines and agents"
+sidebarTitle: "Engines and agents"
+description: "Choose the tool that runs, the model and the folder, then let the agent do the work."
 ---
 
-When creating a task, make three choices.
+When you create an agent, keep three choices apart.
 
 | Choice | What it decides |
 | --- | --- |
-| Engine | Which execution tool to use, such as Codex, Claude Code or OpenCode |
-| Model | Which model to use, and whether it is billed to your own vendor account or to gugu credits |
+| Engine | Which tool runs the work, such as Codex, Claude Code or OpenCode |
+| Model | Which model is used, billed to your own provider account or to gugu credits |
 | Device and folder | Where files are read and programs run |
 
-An Agent does the work you assign. It can also have its own contact identity and take part in group chats. The engine decides how work is executed, and the model provides the reasoning. One engine can use different models.
+An agent works for you and can also join group chats with its own contact identity. The engine decides how the work runs and the model supplies the reasoning; one engine can use different models.
 
-## Install and choose an engine
+## Install and pick an engine
 
-Check what is installed in **Library**. When creating a task, the picker also separates installed engines from ones that need installing; follow the prompts to install.
+The engine picker at the bottom right of the input box tells installed engines from those that need installing. You can also see and install them under **Marketplace → Agents**.
 
-Current options include Codex, Claude Code, Qwen Code, GitHub Copilot, OpenCode, Hermes Agent, MiMo Code, CodeBuddy Code, Pi and more. They differ in display modes, sign-in methods and model connections. Check **Library** and the picker for the options available in your version.
+The choices currently include Codex, Claude Code, Qwen Code, Antigravity, GitHub Copilot, OpenCode, Hermes Agent, Kilo, Kiro, Pi, MiMo Code, ZCode, CodeBuddy and DeepSeek Harness. Display modes, sign-in methods and model connections differ; the picker in your version is what counts.
 
-Start with one engine that already works and finish a small task. Compare other options later as your work requires. You do not need to install every engine at once.
+Start with one engine that already works and finish a small task, then compare others as your work needs. You do not have to install them all.
 
-## Your own subscriptions and models provided by gugu
+## Your own subscription and gugu models
 
-Manage existing vendor subscriptions or API connections in **Settings → Subscriptions**. When choosing a model, your own vendor models and models provided by gugu, billed in credits, are shown separately.
+Manage a provider subscription or API connection under **Settings → Models**. Models provided by gugu are billed in credits.
 
-Models provided by gugu are connected by gugu, so you do not configure a gateway address yourself. Check the picker for compatibility with the current engine and mode. Some engines may still require your own account as a prerequisite.
+Models provided by gugu are connected by gugu, so you do not configure a gateway address. Whether one works with a given engine and mode is stated by the picker; some engines may still require their own account first.
 
-Models and plans on sale change, so the docs do not keep a full list of models and prices. For choosing and billing details, see [Models, subscriptions and credits](/en/models).
+Models and plans change, so these pages keep no full model or price list. For choosing and billing, see [Models, subscriptions and credits](/en/models).
 
-## Create an Agent
+## Create an agent
 
-Each of these opens the same new-Agent page:
+All of these create one:
 
-- **New Agent** at the top of the **Chats** list.
-- The **Create Agent** button beside a device section in **Contacts**. When you have no Agents yet, the empty list shows the same button.
-- **File → New agent** in the menu bar at the top of the Windows window.
-- In a group, open **Group members** and choose **New Agent in this group**. The new Agent joins this group as soon as it is created.
+- **New agent** at the top of the sidebar.
+- **New agent** in the pane of this computer or another device in **Contacts**.
+- **New agent** in the **File** menu at the top of the window on Windows and Linux.
+- **New agent** at the top of the left column inside a group. The new agent is in that group.
 
-Write the first request, choose the engine, model and device, then send. The Agent starts working. For what comes next, see [Task workspace](/en/tasks).
+Write the first request, pick a folder, an engine and a model, then send. It starts working; what happens next is in [Agent workspace](/en/tasks).
 
-## Adjust an Agent
+You can also pick an expert above the input box, so the agent starts with a particular way of working. Leave **No expert** if you do not need one.
 
-Select one of your Agents in **Contacts** and open its settings. The tabs on the left are:
+## Adjust an agent
 
-| Tab | What it is for |
+Open its chat, click the name at the top, then **Details**.
+
+| Where | What for |
 |---|---|
-| **Profile** | Name, avatar, bio, and **Pause Agent** |
-| **Share** | **Forward to contact** or **External sharing**. See [Contacts and sharing](/en/contacts) |
-| **Scheduled tasks** | Have it do work on a schedule. See [Schedules](/en/schedules) |
-| **AI model** | Change the model. The page explains when the change takes effect |
+| Avatar and name | Rename, change the avatar, add a description |
+| **Instructions** | See the working instructions it reads |
+| **Groups** | Which groups it is in |
+| **Devices and folders** | Which folder on which device it works in |
+| **More** at the top right | **Pause Agent**, **Archive agent** and more |
 
-With **Pause Agent** turned on, it only responds to your direct messages. Turn the switch off to resume.
+After **Pause Agent**, it answers only you in your direct chat with it. Resume it from the same place. Change the model in the model menu of the input box.
 
-## Continue with the same Agent
+## Carry on with the same agent
 
-A task keeps the requests, process and replies. Go back to the original task to add requests; you do not need to re-explain the whole background.
+Its chat keeps the requirements, the process and the replies. Go back to it to add more without retelling the background.
 
-An Agent in a task can also join the project group as a contact. To have it continue something, mention it or reply to its message, and say what result you want.
+An agent can also take part in group chats. To have it carry on with something, mention it or reply to its message and say what result you want.
 
-An online status means the device it runs on is connected. Work status comes from the execution process. Handle connection failures, expired sign-ins and insufficient quota as the interface prompts. A successful tool run only means that step finished; still check the final deliverable.
+Online means the device it runs on is connected; the working state comes from the run itself. Handle connection failures, expired sign-ins and quota problems as the interface says. A successful tool call only means that step finished, so still check what is delivered.
 
-To open past work, see [Task workspace](/en/tasks). To check progress on your phone, see [Mobile](/en/mobile).
+To look up past work, see [Agent workspace](/en/tasks); to follow progress on the phone, see [Phone](/en/mobile).
