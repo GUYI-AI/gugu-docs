@@ -48,17 +48,12 @@
             ]
           },
           {
-            "group": "任务与项目",
+            "group": "智能体与文件夹",
             "pages": [
+              "agents",
               "tasks",
               "projects",
               "schedules"
-            ]
-          },
-          {
-            "group": "Agent",
-            "pages": [
-              "agents"
             ]
           },
           {
@@ -117,7 +112,7 @@
           }
         ],
         "banner": {
-          "content": "`咕咕文档` 跟随最新 Beta 更新，[下载咕咕 ↗](https://gugu.nextmind.space/zh/)"
+          "content": "`咕咕文档` 按正式版 0.3.35 整理，[下载咕咕 ↗](https://gugu.nextmind.space/zh/)"
         }
       },
       {
@@ -153,17 +148,12 @@
             ]
           },
           {
-            "group": "Tasks and projects",
+            "group": "Agents and folders",
             "pages": [
+              "en/agents",
               "en/tasks",
               "en/projects",
               "en/schedules"
-            ]
-          },
-          {
-            "group": "Agents",
-            "pages": [
-              "en/agents"
             ]
           },
           {
@@ -222,7 +212,7 @@
           }
         ],
         "banner": {
-          "content": "`gugu docs` track the latest Beta. [Download gugu ↗](https://gugu.nextmind.space/)"
+          "content": "`gugu docs` follow stable 0.3.35. [Download gugu ↗](https://gugu.nextmind.space/)"
         }
       }
     ]

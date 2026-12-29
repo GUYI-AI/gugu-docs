@@ -9,22 +9,22 @@ First make the App finish one real piece of work on your own test material, then
 
 <Steps>
   <Step title="Install from a folder">
-    **Apps** in the left column → **Install from folder** → choose the folder containing `manifest.json`. An App with no permissions installs at once; otherwise gugu first shows a confirmation sheet for you to approve.
+    Click **New agent**, use **Choose a folder** to select the folder containing `manifest.json`, and ask it to install this App on this computer. An App with no permissions installs at once; otherwise gugu first shows a confirmation sheet for you to approve.
   </Step>
   <Step title="Change the code">
     Edit in your own folder. gugu copies the folder when installing, so changes take effect only after you reinstall. Do not edit or symlink files inside gugu's data directory.
   </Step>
   <Step title="Reinstall">
-    Click **Install from folder** again and choose the same folder. The App with the same id is replaced. With no new permissions it installs at once; new permissions bring the confirmation sheet back.
+    Have the agent install the same folder again. The App with the same id is replaced. With no new permissions it installs at once; new permissions bring the confirmation sheet back.
   </Step>
   <Step title="Reopen and check">
     Reinstalling reloads the page from its entry. Run through the real-use checklist below.
   </Step>
 </Steps>
 
-An App installed from a folder shows **Installed from a folder** as its publisher on the product page (or the manifest's `author`, if set). If someone tries to install the same App from a chat card on this computer, they see a line such as "This device has a development copy 1.0.0, installed from a folder", and the card does not replace your copy. A folder install stays on this computer.
+For an App installed from a folder, its App settings page shows **Installed from a folder** (together with the manifest's `author`, if set). If someone tries to install the same App from a chat card on this computer, they see a line such as "This device has a development copy 1.0.0, installed from a folder", and the card does not replace your copy. A folder install stays on this computer.
 
-You can also ask an Agent in gugu to build and check the App. It uses the in-product tools `app_create`, `app_install` and `app_check`. `app_check` runs the App as a hidden page and reads back whether it loaded, its errors, a page snapshot and pictures. You still confirm any permissions on this computer.
+You can also ask an agent in gugu to build and check the App. It builds and installs with the in-product tools `app_create` and `app_install`, then opens the page, uses it, and looks at its errors and screenshots. You still confirm any permissions on this computer.
 
 ## The page sandbox
 
@@ -40,7 +40,7 @@ A page runs on its own origin. gugu enforces these rules; declarations cannot li
 | System access | No Node, `require`, Electron APIs or File System Access API; no new windows; no access to gugu's or other Apps' pages |
 | Dialogs | No `alert`, `confirm` or `prompt`; use `gugu.modal` |
 
-Tools programs are outside the page sandbox and run with the person's local rights. The install confirmation shows each program's command as written.
+Tools programs are outside the page sandbox. Programs in command form run with the person's local rights, and the install confirmation shows each command as written. From `apiVersion` 29, a `tools.js` module runs confined: it can write only to the App's own data folder and reach only the network hosts the manifest declares.
 
 A page that is hidden or moved usually keeps running; switching tabs does not reload it. Restarting gugu, upgrading the App or revoking a permission reloads it from its entry. Keep important data in shared files or the App's private data, never only in memory.
 
@@ -48,13 +48,13 @@ A page that is hidden or moved usually keeps running; switching tabs does not re
 
 | Situation | What the person sees | What to do |
 | --- | --- | --- |
-| Invalid manifest | **Install failed**, with the field and the reason | Fix the manifest; field rules are in the [Manifest reference](/en/apps/manifest) |
+| Invalid manifest | On a folder install, the agent receives the field and the reason and passes them on | Fix the manifest; field rules are in the [Manifest reference](/en/apps/manifest) |
 | `apiVersion` too high | A message that gugu needs updating, with the highest version this client supports | Update the client, or lower it to what your APIs need |
-| `apiVersion` below 3 | A message that this is an older interface to rewrite for the current one | Rewrite for the current API |
-| `platforms` missing or wrong | **Install failed**, naming the `platforms` problem | Declare `["desktop"]`, `["phone"]` or both, using a supported API version |
+| `apiVersion` below 25 | A message that this is an older interface to rewrite for the current one | Rewrite for the current API |
+| `platforms` missing or wrong | The install fails, naming the `platforms` problem | Declare `["desktop"]`, `["phone"]` or both, using a supported API version |
 | Permission sheet declined or closed | The App is not installed | Explain why the permission is needed and try again |
 | A page call fails | Whatever the App shows; `reportError` also records it in the App's error log | Handle every failure and say why |
-| A tools program fails | The Agent sees the error in its tool result; the person sees it on the App's page | Installed does not mean running; check the command and dependencies |
+| A tools program fails | The agent sees the error in its tool result; the person sees it on the App's page | Installed does not mean running; check the command and dependencies |
 
 ## Check one real use
 

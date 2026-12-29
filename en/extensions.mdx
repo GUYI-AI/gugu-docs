@@ -3,11 +3,12 @@ title: "Your first App"
 description: "Build a notes App from three files, install it in gugu and save a draft."
 ---
 
-This page builds a notes App that saves a draft. At the end you have an installable App folder, open it in a task, save some text and see it again after reopening. The whole chapter's roadmap is in [Contribute an App](/en/apps/contribute).
+This page builds a notes App that saves a draft. At the end you have an installable App folder, open it in a tab, save some text and see it again after reopening. The whole chapter's roadmap is in [Contribute an App](/en/apps/contribute).
 
 ## Prerequisites
 
 - A computer with gugu desktop and a text editor. This example has no build step and does not need Node.
+- An agent that can work on this computer. It does the install from the folder.
 - When you later publish to the market, you also need Git, Node.js 24 or later, and a public GitHub repository.
 
 ## Write three files
@@ -27,11 +28,12 @@ notes-starter/
 {
   "id": "notes-starter",
   "name": "便签起步",
-  "description": "在 App 页面里保存一份本机草稿。",
+  "subtitle": "在 App 页面里保存一份本机草稿",
   "version": "1.0.0",
-  "apiVersion": 12,
+  "apiVersion": 25,
+  "defaultLocale": "zh-CN",
   "platforms": ["desktop"],
-  "engines": { "gugu": ">=0.2.57" },
+  "engines": { "gugu": ">=0.3.35" },
   "entry": "main.html",
   "contributes": {
     "tabs": [{ "name": "notes", "title": "便签", "entry": "main.html" }]
@@ -39,8 +41,9 @@ notes-starter/
 }
 ```
 
-- `platforms` says which kinds of device the human-facing interface supports. Installing and publishing both require it, with `apiVersion` 12 or higher.
-- Set `apiVersion` to the lowest version the APIs you use need. A client refuses Apps above its own version. This starter only calls `getContext`, so 12 installs on both the stable and Beta clients.
+- `platforms` says which kinds of device the human-facing interface supports. Installing and publishing both require it.
+- `defaultLocale` is the language of the text in the manifest. It is required.
+- Set `apiVersion` to the lowest version the APIs you use need. A client refuses Apps above its own version. gugu 0.3.35 accepts 25 as the lowest version. This starter only calls `getContext`, so 25 is enough.
 - `engines.gugu` accepts only `>=x.y.z` or `^x.y.z`: the oldest gugu version the App runs on. A local install can omit it. Publishing requires it.
 
 `main.html` holds only structure. The page already has gugu's styles and light and dark themes.
@@ -98,30 +101,30 @@ Do not write `const gugu = window.gugu` at the top level of a script. It clashes
 ## Install it in gugu
 
 <Steps>
-  <Step title="Install from the folder">
-    Open **Apps** in the left column, click **Install from folder** and choose `notes-starter`. This example requests no permissions, so it installs at once.
+  <Step title="Have an agent install the folder">
+    Click **New agent**, use **Choose a folder** to select `notes-starter`, and send "Install the App in the current folder on this computer. Do not change any files." This example requests no permissions, so it installs at once.
   </Step>
-  <Step title="Put it in a task">
-    A notice says the App is installed and that you can put "便签" into a task from its **+**. Open a task, click **+** and choose **便签**.
+  <Step title="Open the page">
+    Open that agent or any group, click **Show tabs** at the top right, and click **便签起步** on the new tab.
   </Step>
   <Step title="Save a draft">
     Type "Organize the literature tomorrow" and click **保存** (Save). The line under the button says the draft was saved to this App's local storage.
   </Step>
 </Steps>
 
-If installation fails, gugu shows **Install failed** with the reason. A common cause is an `apiVersion` higher than this client supports; the message gives the highest it supports. Update the client, or lower `apiVersion` to what the APIs you use need. With `platforms` it cannot go below 12.
+If installation fails, the agent receives the reason and tells you. A common cause is an `apiVersion` higher than this client supports; the message gives the highest it supports. Update the client, or lower `apiVersion` to what the APIs you use need, but not below 25.
 
 ## Reinstall after a change
 
 1. Change the heading in `main.html`, for example from 便签 to 我的便签.
-2. Back on the Apps page, click **Install from folder** again and choose the same folder. The new files replace the App with the same id. With no new permissions it installs at once.
+2. Have the agent install the same folder again. The new files replace the App with the same id. With no new permissions it installs at once.
 3. Reopen the page. Check that the heading changed and the saved draft is still there.
 
 An App installed from a folder is on this computer only. To put it on another computer, send it as a card or install it from the market.
 
 ## Checkpoint
 
-- The page opens in a task and shows a result after saving.
+- The page opens in a tab and shows a result after saving.
 - Close and reopen the page: the draft is still there. It stays on this computer and does not sync to other devices or group members.
 - Switch between light and dark themes and narrow the page. Labels, the text box and the button all still work.
 
@@ -130,7 +133,7 @@ An App installed from a folder is on this computer only. To put it on another co
 | Goal | Where to go |
 | --- | --- |
 | Change the name, icon, permissions or compatibility | [Manifest reference](/en/apps/manifest) |
-| Read and write shared files, give Agents tools, work with several people | [App API overview](/en/extension-api) |
+| Read and write shared files, give agents tools, work with several people | [App API overview](/en/extension-api) |
 | Learn the sandbox rules and write automated tests | [Debug and test locally](/en/apps/development) |
 | See how real Apps are organized | [Teamboard](https://github.com/GUYI-AI/gugu-apps/tree/main/sources/kanban), [Paper Club](https://github.com/GUYI-AI/gugu-apps/tree/main/sources/paper-club) |
 | Publish to the market | [Submit to the App market](/en/apps/publishing) |

@@ -10,7 +10,7 @@ There is no separately published, complete developer policy for gugu Apps yet, a
 - The market only accepts packages built from a pinned source commit. The source must be public and reviewable; an archive of unknown origin is not accepted.
 - Published versions cannot be changed or deleted, and their version numbers are never reused. Withdrawal, end of maintenance and unlisting go through registry fields.
 - Pages are bound by the sandbox and network rules. Request extra capabilities in the manifest; the person agrees on gugu's confirmation sheet and can later revoke them one by one.
-- Apps that provide local programs, skills or standing instructions must request `agents:tools`. Programs run with the person's local rights, and the install sheet shows the actual command.
+- Apps that provide local programs, skills or standing instructions must request `agents:tools`. Programs in command form run with the person's local rights, and the install sheet shows the actual command; from `apiVersion` 29, `tools.js` modules run confined.
 - `firstRun` is only allowed on Apps whose code is in the first-party index repository. Other Apps are never installed silently.
 - Maintainers review and merge every registration on its PR. Passing CI does not publish an App by itself.
 
@@ -25,11 +25,11 @@ So people can judge your App and maintainers can review it, state in the README 
 
 When you use third-party libraries or copy sample code, check and keep their licenses. The manifest's `license` is plain text; the platform does not verify it.
 
-Starting and contacting Agents spends the person's quota. Explain when the App starts or contacts Agents, and never let Agents wake each other endlessly. Read shared data only within what the caller may access.
+Starting and contacting agents spends the person's quota. Explain when the App starts or contacts agents, and never let agents wake each other endlessly. Read shared data only within what the caller may access.
 
 ## Data and interaction boundaries
 
-Everyone in a shared file may read its content. Identity cards, keys or anything meant for one person cannot be protected just by hiding them in the page; design the data boundary following the in-product `apps-together` guide.
+Everyone in a shared file may read its content. Identity cards, keys or anything meant for one person cannot be protected just by hiding them in the page; design the data boundary following the in-product `apps/data/own` guide.
 
 Show text written by others with `textContent` or a rendering method that escapes it. When a file call fails, show the reason; a failed read must never look like no data. Revoked permissions and offline states also need an explanation the person can act on.
 

@@ -3,11 +3,12 @@ title: "第一个 App"
 description: "用三份文件做一个便签 App，装到咕咕里，保存一条草稿。"
 ---
 
-这一页做一个能保存草稿的便签。完成后你会得到一个可安装的 App 文件夹，并在任务里打开它、保存文字、重开后看到文字还在。整章路线见[贡献 App](/apps/contribute)。
+这一页做一个能保存草稿的便签。完成后你会得到一个可安装的 App 文件夹，并在标签页里打开它、保存文字、重开后看到文字还在。整章路线见[贡献 App](/apps/contribute)。
 
 ## 准备
 
 - 一台装有咕咕桌面版的电脑和一个文本编辑器。这个示例没有构建步骤，不需要 Node。
+- 一个能在这台电脑上工作的智能体。从文件夹安装由它来做。
 - 之后要上架市场时，再准备 Git、Node.js 24 或更高版本，以及一个公开的 GitHub 仓库。
 
 ## 写三份文件
@@ -27,11 +28,12 @@ notes-starter/
 {
   "id": "notes-starter",
   "name": "便签起步",
-  "description": "在 App 页面里保存一份本机草稿。",
+  "subtitle": "在 App 页面里保存一份本机草稿",
   "version": "1.0.0",
-  "apiVersion": 12,
+  "apiVersion": 25,
+  "defaultLocale": "zh-CN",
   "platforms": ["desktop"],
-  "engines": { "gugu": ">=0.2.57" },
+  "engines": { "gugu": ">=0.3.35" },
   "entry": "main.html",
   "contributes": {
     "tabs": [{ "name": "notes", "title": "便签", "entry": "main.html" }]
@@ -39,8 +41,9 @@ notes-starter/
 }
 ```
 
-- `platforms` 说明人用的界面在哪类设备上可用。安装和上架都要求它，且要求 `apiVersion` 至少为 12。
-- `apiVersion` 写你用到的接口所需的最低版本。客户端拒装高于自己的版本。这个起步包只用到 `getContext`，写 12 就能装进正式版和 Beta。
+- `platforms` 说明人用的界面在哪类设备上可用。安装和上架都要求它。
+- `defaultLocale` 是清单里这些文字用的语言，必填。
+- `apiVersion` 写你用到的接口所需的最低版本。客户端拒装高于自己的版本。咕咕 0.3.35 接受的最低版本是 25。这个起步包只用到 `getContext`，写 25 即可。
 - `engines.gugu` 只接受 `>=x.y.z` 或 `^x.y.z`，表示能运行的最低咕咕版本。本机安装可以不写，上架必须写。
 
 `main.html` 只写结构。页面已经带有咕咕的样式和明暗主题。
@@ -98,30 +101,30 @@ window.gugu.getContext().then((context) => {
 ## 装进咕咕
 
 <Steps>
-  <Step title="从文件夹安装">
-    打开左栏「App」，点「装本地文件夹」，选择 `notes-starter`。这个示例不申请权限，会直接装上。
+  <Step title="让智能体从文件夹安装">
+    点「新建智能体」，用「选择文件夹」选中 `notes-starter`，发送「把当前文件夹里的 App 装到这台电脑上，不要改文件」。这个示例不申请权限，会直接装上。
   </Step>
-  <Step title="放进任务">
-    装好后出现「已安装 便签起步」提示，并说明在会话的「+」里放入「便签」。打开一个任务，点「+」，选「便签」。
+  <Step title="打开页面">
+    打开这个智能体或任意一个群，点右上角「显示标签页」，在「新标签页」里点「便签起步」。
   </Step>
   <Step title="保存一条草稿">
     输入「明天整理文献」，点「保存」，页面下方出现「已保存到这个 App 的本机存储」。
   </Step>
 </Steps>
 
-安装失败时，咕咕会显示「安装失败」和具体原因。常见原因是 `apiVersion` 高于这台客户端支持的版本，提示会写明它最高支持多少。更新客户端，或把 `apiVersion` 改成你所用接口需要的最低版本。用到 `platforms` 时不能低于 12。
+安装失败时，智能体会收到具体原因并告诉你。常见原因是 `apiVersion` 高于这台客户端支持的版本，提示会写明它最高支持多少。更新客户端，或把 `apiVersion` 改成你所用接口需要的最低版本，但不能低于 25。
 
 ## 改代码后重装
 
 1. 改 `main.html` 里的标题，例如把「便签」改成「我的便签」。
-2. 回到 App 页，再点「装本地文件夹」，选择同一个文件夹。同一个 id 会被新文件替换；没有新增权限时直接装上。
+2. 让智能体把同一个文件夹再装一次。同一个 id 会被新文件替换；没有新增权限时直接装上。
 3. 重新打开页面，确认标题已经变化，之前保存的草稿仍在。
 
 从文件夹装的 App 只装在这台电脑上。要装到其他电脑，发成卡片或从市场安装。
 
 ## 检查点
 
-- 页面能在任务中打开，保存后显示结果。
+- 页面能在标签页里打开，保存后显示结果。
 - 关掉页面再打开，草稿仍在。草稿只在这台电脑上，不会同步给其他设备或群成员。
 - 切换明暗主题、把页面拉窄，标签、输入框和按钮都能正常使用。
 
@@ -130,7 +133,7 @@ window.gugu.getContext().then((context) => {
 | 想做的事 | 去哪里 |
 | --- | --- |
 | 改名字、图标、权限或兼容要求 | [manifest 参考](/apps/manifest) |
-| 读写共享文件、给 Agent 工具、多人一起用 | [App API 导览](/extension-api) |
+| 读写共享文件、给智能体工具、多人一起用 | [App API 导览](/extension-api) |
 | 了解沙箱限制、写自动测试 | [本地调试与测试](/apps/development) |
 | 看真实 App 怎样组织 | [协作看板](https://github.com/GUYI-AI/gugu-apps/tree/main/sources/kanban)、[论文共读](https://github.com/GUYI-AI/gugu-apps/tree/main/sources/paper-club) |
 | 上架市场 | [提交到 App 市场](/apps/publishing) |

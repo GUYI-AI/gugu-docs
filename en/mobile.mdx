@@ -1,65 +1,64 @@
 ---
-title: "Manage tasks from your phone"
-description: "Check tasks and answer questions after you leave your computer, or let this phone run tasks itself."
+title: "Manage agents from your phone"
+description: "Check on agents and answer questions after you leave your computer, or let this phone run agents itself."
 ---
 
-The mobile app is for Android. Get the installer from the [website](https://gugu.nextmind.space). After you sign in with the same account, you can check and reply to tasks on your computers or servers. Once you enable the phone Agent, the phone can also run tasks itself.
+The mobile app is for Android. Get the installer from the [website](https://gugu.nextmind.space). After you sign in with the same account, you can check and reply to agents on your computers or servers. Once you enable the phone Agent, the phone can also run agents itself.
 
-<Note>This page describes the mobile interface in the current Beta. What the stable release offers depends on the version you have installed.</Note>
+<Note>This page is documented for the mobile interface of stable 0.3.35.</Note>
 
 ## Find your way around
 
-The bottom bar has two tabs: **Messages** and **Partners**.
+On a personal account the bottom bar has three tabs: **Messages**, **Partners**, and **Me**.
 
-- The **Projects · N** section in **Partners** lists your projects. Open one to see its tasks on each machine.
-- Your avatar at the top left of **Messages** or **Partners** opens **Me**, where you manage your account and phone settings.
+- The **Devices** section in **Partners** lists your devices. Tap one to see the agents and groups on it.
+- **Me** is where you manage your account and phone settings.
+- The **New agent** button at the top of **Messages** starts a new agent.
 
 When a machine is offline, you can see its status and when it was last online. Reading the timeline, replying, and approving require that machine to be online.
 
 ## View, reply, and approve
 
-For an online task, you can view messages, tool steps, and results, plus questions and permission cards waiting for your answer. Supported engines show their own task records; unsupported ones show "Can't view here".
+For an online agent, you can view messages, tool steps, and results, plus questions and permission cards waiting for your answer. Supported engines show their own records; unsupported ones show "Cannot view here".
 
-Add a request directly and the original task continues.
+Add a request directly and the original agent carries on.
 
-## See results the Agent opened
+## See results the agent opened
 
-Files or web pages the Agent opened in a task show up as attachment cards. Files are read from the original machine. Supported documents and images can be previewed, up to 20 MB per file.
+Files or web pages the agent opened show up as attachment cards. Files are read from the original machine. Supported documents and images can be previewed, up to 20 MB per file.
 
-Web pages open in the phone's browser. Addresses reachable only on that computer or its local network show "Opens only on that computer". Files are not synced to the phone or other computers as a result.
+Web pages open in the phone's browser. Addresses reachable only on that computer or its local network show "Opens only on the device". Files are not synced to the phone or other computers as a result.
 
-## Let the phone run tasks
+## Let the phone run agents
 
-<Note>The phone task and permission screens below show Chinese labels only for now. The English in parentheses is a translation.</Note>
+1. Open **Me → This phone**. Under **Agents on this phone**, tap **Enable phone Agent**.
+2. When the status reads **Ready for agents**, tap **Choose a folder** when creating a new agent and pick **This phone**. If the new agent page says no machine is available, you can also tap **Set up this phone to run agents**.
+3. Agents on the phone use models provided by gugu.
+4. When you no longer need it, tap **Stop phone Agent**. If it fails to start, tap **Restart**.
 
-1. Open **Me → This phone**. Under 手机任务 (*Phone tasks*), tap 启用手机 Agent (*Enable phone Agent*).
-2. When the status reads 可处理任务 (*Ready for tasks*), pick **Phone Agent** in the options when creating a task. If the projects page has no machine available, **Set up this phone** does the same setup.
-3. Phone tasks use models provided by gugu.
-4. When you no longer need it, tap 停止手机 Agent (*Stop phone Agent*). If it fails to start, tap 重新启动 (*Restart*).
+Records of agents on the phone are stored on this phone. An agent can keep working while the app is in the background. If the system force-stops the app, the running turn is marked as interrupted and is not redone automatically.
 
-Phone task records are stored on this phone. A task can keep going while the app is in the background. If the system force-stops the app, the running turn is marked as interrupted and is not redone automatically.
+### Configure Skills for an agent
 
-### Configure Skills for a task
+The conversation page of a phone agent has a **Task skills** button. Each agent can have its own Skills that describe how to do the work, and you can use **Import SKILL.md**. An agent holds up to 20 Skills, each of which can be switched on or off.
 
-A phone task page has a 配置 Skill (*Configure Skills*) button. Each task can have its own Skills that describe how to do the work, and you can import a `SKILL.md` file. A task holds up to 20 Skills, each of which can be switched on or off.
-
-You cannot edit them while the task is running or waiting for your confirmation. Changes apply from the next turn. Skills only describe how to use existing tools and never add phone permissions.
+You cannot edit them while the agent is running or waiting for your confirmation. Changes apply from the next turn. Skills only describe how to use existing tools and never add phone permissions.
 
 ## Phone permissions
 
-Open **Me → Permissions**, or tap 权限 (*Permissions*) in **This phone**. The page has two groups:
+Open **Me → Device control**, or tap **Device control** in **This phone**. The page has two groups:
 
-- 咕咕 (*gugu*): system permissions the app itself needs, such as notifications and background running.
-- 这台手机上的任务 Agent 能用 (*Available to task Agents on this phone*): calendar, contacts, location, notification access, Do Not Disturb, alarms, health, SMS, recordings, and photos.
+- **Gugu**: system permissions the app itself needs, such as camera and microphone.
+- **Available to agents on this phone**: calendar, contacts, location, notification access, Do Not Disturb, alarms, health, SMS, recordings, and photos.
 
-Only task Agents on this phone can use the second group. Tap an item and grant it as prompted. Its status reads 已开启 (*On*) or 未开启 (*Off*). If the system allows only some photos, access stays within that scope.
+Only agents on this phone can use the second group. Tap an item and grant it as prompted. Its status reads **On** or **Off**. If the system allows only some photos, access stays within that scope.
 
-The Agent asks you before changing calendar events, switching Do Not Disturb, or getting your location. Health data is read only, from Health Connect. Setting alarms needs gugu in the foreground.
+The agent asks you before changing calendar events, switching Do Not Disturb, or getting your location. Health data is read only, from Health Connect. Setting alarms needs gugu in the foreground.
 
 ## Offline and notifications
 
-For tasks on a computer, the timeline is read live from the original machine. While that machine is offline it cannot be read; missing content loads after reconnecting.
+For agents on a computer, the timeline is read live from the original machine. While that machine is offline it cannot be read; missing content loads after reconnecting.
 
-When a task finishes or needs you, the phone app can show a system banner while it is running, including when it stays in the background with permission. Notifications depend on notification and background permissions, which you can check in **Me → Permissions**.
+When an agent finishes or needs you, the phone app can show a system banner while it is running, including when it stays in the background with permission. Notifications depend on notification and background permissions, which you can check in **Me → Notifications**.
 
 To connect another machine or server, see [Devices and remote work](/en/devices).
