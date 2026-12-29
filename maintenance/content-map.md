@@ -172,7 +172,7 @@ PR #2 的有效结构并入 extensions 和 extension-api：外置脚本、完整
 
 | 用户问题与正文 | 依据 | 查证入口与证据 |
 |---|---|---|
-| 不用官方服务，能不能自己部署：self-hosting | GUYI-AI/gugu-backend 的 docs/self-hosting.md、self-hosting-smtp.md、self-hosting-free-plan.md（gugu-supabase#12 合入 dev） | scripts/setup.mjs；客户端 README 与 scripts/dev-app.sh |
+| 不用官方服务，能不能自己部署：self-hosting | GUYI-AI/gugu-backend 的 docs/self-hosting.md、self-hosting-smtp.md、self-hosting-free-plan.md（gugu-supabase#12 合入 dev） | scripts/setup.mjs；客户端 README 与 scripts/dev/dev-app.sh；装好的客户端直连：客户端仓库 docs/guides/self-hosting.md、登录页文案 connectYours、官网帮助 developers/self-hosting（2026-12-28 代码与文档核对，未实操） |
 
 2026-10-22 在一个新的 Supabase 免费项目上从零实测：setup 安装、两个账号验证码登录、加好友、建群、消息实时到达、附件上传下载、本机 Claude Code 任务。验证码登录测试时用临时发信钩子读取验证码，真实 SMTP 投递未实测。「免费版自带发信改不了模板」来自 Supabase 后台提示与接口返回，免费版数字来自 supabase.com/pricing。
 
